@@ -3,331 +3,791 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PATKOOL DIGITAL provides practical IT support, digital solutions, computer assistance and professional services.">
-    <title>PATKOOL DIGITAL | Smart Digital Solutions</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <meta name="description" content="PATKOOL DIGITAL provides practical IT support, Windows installation, PC and printer assistance, digital solutions and automation.">
+    <meta name="theme-color" content="#080D18">
+
+    <title>PATKOOL DIGITAL | Technology. Simplified.</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <header class="header">
+    <!-- NAVIGATION -->
+    <header class="site-header" id="top">
         <nav class="navbar container">
-            <a href="#" class="logo">
-                PATKOOL<span> DIGITAL</span><i>.</i>
+
+            <a href="#top" class="brand">
+                <span class="brand-symbol">P<span>.</span></span>
+                <span class="brand-name">
+                    PATKOOL
+                    <small>DIGITAL</small>
+                </span>
             </a>
 
-            <div class="nav-links">
-                <a href="#home">Home</a>
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
                 <a href="#services">Services</a>
-                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
                 <a href="#work">Our Work</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="nav-cta">Let's Talk <span>↗</span></a>
             </div>
 
-            <a href="#contact" class="nav-button">Let's Talk <span>↗</span></a>
         </nav>
     </header>
 
+
     <main>
 
-        <section class="hero container" id="home">
-            <div class="hero-content">
-                <div class="eyebrow">
-                    <span class="status-dot"></span>
-                    YOUR DIGITAL PARTNER
-                </div>
+        <!-- HERO -->
+        <section class="hero-section">
 
-                <h1>
-                    Technology<br>
-                    made <span>simple.</span><br>
-                    Possibilities<br>
-                    made <span>limitless.</span>
-                </h1>
+            <div class="hero-grid-pattern"></div>
 
-                <p class="hero-description">
-                    We help individuals and businesses solve technology
-                    challenges, work smarter and bring their digital ideas
-                    to life.
-                </p>
+            <div class="container hero-layout">
 
-                <div class="hero-actions">
-                    <a href="#services" class="primary-button">
-                        Explore our services <span>↗</span>
-                    </a>
-                    <a href="#about" class="secondary-button">
-                        Discover PATKOOL
-                    </a>
-                </div>
+                <div class="hero-content">
 
-                <div class="hero-note">
-                    <span class="note-line"></span>
-                    Practical solutions. Personal service. Real results.
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="visual-glow"></div>
-
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-
-                <div class="tech-card main-tech-card">
-                    <div class="card-top">
-                        <span class="card-indicator"></span>
-                        <span>YOUR DIGITAL SPACE</span>
-                        <span class="card-menu">•••</span>
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        TECHNOLOGY. SIMPLIFIED.
                     </div>
 
-                    <div class="tech-symbol">PD<span>.</span></div>
+                    <h1>
+                        Your technology.
+                        <span>Our expertise.</span>
+                        <em>Infinite possibilities.</em>
+                    </h1>
 
-                    <div class="tech-card-bottom">
-                        <div>
-                            <small>THINK DIGITAL.</small>
-                            <h3>Build Beyond.</h3>
-                        </div>
-                        <div class="arrow-circle">↗</div>
-                    </div>
-                </div>
-
-                <div class="floating-card floating-one">
-                    <span class="floating-icon">⌘</span>
-                    <div>
-                        <strong>IT Support</strong>
-                        <small>Solutions that work</small>
-                    </div>
-                </div>
-
-                <div class="floating-card floating-two">
-                    <span class="floating-icon">⌁</span>
-                    <div>
-                        <strong>Digital Growth</strong>
-                        <small>Ideas into reality</small>
-                    </div>
-                </div>
-
-                <div class="visual-caption">INNOVATION STARTS HERE.</div>
-            </div>
-        </section>
-
-        <section class="trust-strip">
-            <div class="container trust-inner">
-                <span>TECHNOLOGY</span>
-                <span class="trust-star">✳</span>
-                <span>CREATIVITY</span>
-                <span class="trust-star">✳</span>
-                <span>SIMPLICITY</span>
-                <span class="trust-star">✳</span>
-                <span>GROWTH</span>
-            </div>
-        </section>
-
-        <section class="services section-padding container" id="services">
-            <div class="section-heading">
-                <div>
-                    <div class="eyebrow">WHAT WE DO</div>
-                    <h2>Solutions for your<br><span>digital world.</span></h2>
-                </div>
-                <p>
-                    From everyday technical challenges to essential
-                    digital tasks, we make technology easier to navigate.
-                </p>
-            </div>
-
-            <div class="service-grid">
-                <article class="service-card">
-                    <div class="service-icon">⌘</div>
-                    <span class="service-number">01 / SUPPORT</span>
-                    <h3>Windows & IT Support</h3>
-                    <p>
-                        Windows installation, software setup, driver
-                        assistance and practical troubleshooting.
-                    </p>
-                    <a href="#contact" class="service-link">Explore service ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">▣</div>
-                    <span class="service-number">02 / HARDWARE</span>
-                    <h3>PC & Printer Assistance</h3>
-                    <p>
-                        Basic computer setup, printer configuration,
-                        connectivity and device support.
-                    </p>
-                    <a href="#contact" class="service-link">Explore service ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">▤</div>
-                    <span class="service-number">03 / PRODUCTIVITY</span>
-                    <h3>Office & Document Services</h3>
-                    <p>
-                        Microsoft Word, Excel, PowerPoint and
-                        professional document formatting.
-                    </p>
-                    <a href="#contact" class="service-link">Explore service ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">⌘</div>
-                    <span class="service-number">04 / AUTOMATION</span>
-                    <h3>Python Automation</h3>
-                    <p>
-                        Simple Python scripts and file organisation
-                        solutions that reduce repetitive tasks.
-                    </p>
-                    <a href="#contact" class="service-link">Explore service ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">✎</div>
-                    <span class="service-number">05 / CAREER</span>
-                    <h3>CV & Digital Assistance</h3>
-                    <p>
-                        CV editing, formatting and practical
-                        digital assistance for everyday needs.
-                    </p>
-                    <a href="#contact" class="service-link">Explore service ↗</a>
-                </article>
-
-                <article class="service-card service-highlight">
-                    <div class="service-icon">✳</div>
-                    <span class="service-number">06 / YOUR IDEA</span>
-                    <h3>Have Something in Mind?</h3>
-                    <p>
-                        Tell us what you need. Let's explore a
-                        practical digital solution together.
-                    </p>
-                    <a href="#contact" class="service-link">Start a conversation ↗</a>
-                </article>
-            </div>
-        </section>
-
-        <section class="about-section" id="about">
-            <div class="container about-grid">
-                <div class="about-visual">
-                    <div class="about-art">
-                        <div class="art-circle"></div>
-                        <span class="art-text">THINK.<br>CREATE.<br><span>EVOLVE.</span></span>
-                        <div class="art-label">PATKOOL DIGITAL / EST. 2026</div>
-                    </div>
-                </div>
-
-                <div class="about-content">
-                    <div class="eyebrow">ABOUT PATKOOL DIGITAL</div>
-                    <h2>Technology should<br>work <span>for you.</span></h2>
-                    <p>
-                        PATKOOL DIGITAL is a digital services brand built
-                        around one simple idea: technology should make
-                        everyday life and business easier.
-                    </p>
-                    <p>
-                        We combine practical IT knowledge, creative
-                        thinking and a customer-first approach to deliver
-                        accessible digital solutions.
+                    <p class="hero-description">
+                        From computer troubleshooting to digital solutions,
+                        we make technology work smarter, simpler and better.
                     </p>
 
-                    <div class="about-points">
-                        <div><span>✳</span> Practical problem-solving</div>
-                        <div><span>✳</span> Clear communication</div>
-                        <div><span>✳</span> Solutions built around your needs</div>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn btn-primary">
+                            Explore Services <span>↗</span>
+                        </a>
+
+                        <a href="#contact" class="btn btn-secondary">
+                            Get in Touch
+                        </a>
                     </div>
 
-                    <a href="#contact" class="primary-button">
-                        Work with us <span>↗</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+                    <div class="hero-footnote">
+                        <span class="footnote-line"></span>
+                        PRACTICAL IT SUPPORT & DIGITAL SOLUTIONS
+                    </div>
 
-        <section class="work-section section-padding container" id="work">
-            <div class="section-heading">
-                <div>
-                    <div class="eyebrow">SELECTED PROJECTS</div>
-                    <h2>Ideas brought<br><span>to life.</span></h2>
                 </div>
-                <p>
-                    A growing collection of practical projects,
-                    experiments and digital work.
-                </p>
-            </div>
 
-            <div class="work-grid">
-                <article class="work-card">
-                    <div class="project-preview deskfix-preview">
-                        <div class="preview-window">
-                            <div class="preview-bar"><span></span><span></span><span></span></div>
-                            <div class="preview-content">
-                                <small>DESKFIX / IT SUPPORT</small>
-                                <h3>Technology<br>without the stress.</h3>
-                                <div class="preview-line"></div>
-                                <div class="preview-blocks"><i></i><i></i><i></i></div>
+
+                <!-- TECHNICAL WORKSTATION VISUAL -->
+                <div class="hero-visual">
+
+                    <div class="visual-label label-top">
+                        <span class="visual-dot"></span>
+                        DIGITAL WORKSPACE / 001
+                    </div>
+
+                    <div class="workstation-scene">
+
+                        <div class="monitor">
+
+                            <div class="monitor-topbar">
+                                <span class="monitor-brand">PD / SYSTEMS</span>
+                                <div class="monitor-controls">
+                                    <i></i><i></i><i></i>
+                                </div>
+                            </div>
+
+                            <div class="monitor-screen">
+
+                                <div class="screen-sidebar">
+                                    <span class="sidebar-mark">P.</span>
+                                    <span class="sidebar-item active"></span>
+                                    <span class="sidebar-item"></span>
+                                    <span class="sidebar-item"></span>
+                                    <span class="sidebar-item"></span>
+                                </div>
+
+                                <div class="screen-main">
+
+                                    <div class="screen-heading">
+                                        <small>SYSTEM OVERVIEW</small>
+                                        <strong>Everything connected.</strong>
+                                    </div>
+
+                                    <div class="system-card">
+                                        <div class="windows-symbol">
+                                            <span></span><span></span>
+                                            <span></span><span></span>
+                                        </div>
+                                        <div>
+                                            <small>OPERATING SYSTEM</small>
+                                            <strong>Windows Setup</strong>
+                                        </div>
+                                        <span class="system-status">READY</span>
+                                    </div>
+
+                                    <div class="screen-data">
+                                        <div class="data-card">
+                                            <small>SUPPORT</small>
+                                            <strong>01</strong>
+                                            <span>Technical</span>
+                                        </div>
+                                        <div class="data-card">
+                                            <small>WORKFLOW</small>
+                                            <strong>02</strong>
+                                            <span>Digital</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="screen-progress">
+                                        <div>
+                                            <small>INSTALLATION INTERFACE</small>
+                                            <span>DEMO</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
                         </div>
+
+                        <div class="monitor-stand"></div>
+                        <div class="monitor-base"></div>
+
+                        <div class="desk-surface">
+                            <div class="keyboard"></div>
+                            <div class="mouse"></div>
+                        </div>
+
                     </div>
-                    <div class="project-info">
+
+                    <div class="floating-tech-note note-one">
+                        <span class="note-icon">⌘</span>
                         <div>
-                            <span>WEB DESIGN / IT SERVICES</span>
-                            <h3>DeskFix</h3>
-                        </div>
-                        <span class="project-arrow">↗</span>
-                    </div>
-                </article>
-
-                <article class="work-card">
-                    <div class="project-preview python-preview">
-                        <div class="code-window">
-                            <div class="code-header">PYTHON / FILE ORGANIZER</div>
-                            <pre><span>import</span> os
-
-<span>def</span> organize_files():
-
-    folders = [
-        "Images",
-        "Documents",
-        "Videos"
-    ]
-
-    <span>for</span> folder <span>in</span> folders:
-        print(folder)</pre>
+                            <small>TECHNICAL SUPPORT</small>
+                            <strong>Solutions that work.</strong>
                         </div>
                     </div>
-                    <div class="project-info">
+
+                    <div class="floating-tech-note note-two">
+                        <span class="note-icon">✳</span>
                         <div>
-                            <span>PYTHON / AUTOMATION</span>
-                            <h3>Python File Organizer</h3>
+                            <small>DIGITAL THINKING</small>
+                            <strong>Built for possibilities.</strong>
                         </div>
-                        <span class="project-arrow">↗</span>
                     </div>
-                </article>
+
+                    <div class="visual-label label-bottom">
+                        PRECISION / PERFORMANCE / PROGRESS
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom-line container">
+                <span>01 — INNOVATION</span>
+                <span>02 — TECHNOLOGY</span>
+                <span>03 — SOLUTIONS</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION STRIP -->
+        <section class="intro-strip">
+            <div class="container intro-inner">
+                <p>Technology should empower you, not complicate your life.</p>
+                <span>THAT'S WHERE WE COME IN. ↗</span>
             </div>
         </section>
 
-        <section class="cta-section container" id="contact">
-            <div class="cta-content">
-                <div class="eyebrow">LET'S BUILD SOMETHING</div>
-                <h2>Your next idea<br>starts <span>here.</span></h2>
-                <p>
-                    Need technical assistance or have a digital project
-                    in mind? Let's talk about how we can help.
-                </p>
-                <a href="mailto:patkooldigital@gmail.com" class="primary-button">
-                    Get in touch <span>↗</span>
-                </a>
+
+        <!-- SERVICES -->
+        <section class="section services-section" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">WHAT WE DO / 01</div>
+                        <h2>Technology meets <span>practical solutions.</span></h2>
+                    </div>
+
+                    <p>
+                        Reliable digital assistance designed to help
+                        individuals and businesses move forward.
+                    </p>
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card service-featured">
+                        <div class="service-top">
+                            <span class="service-number">01 / IT SUPPORT</span>
+                            <span class="service-icon">⌘</span>
+                        </div>
+
+                        <h3>Windows & PC Support</h3>
+
+                        <p>
+                            Windows installation, software setup,
+                            drivers, troubleshooting and computer assistance.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Explore service <span>↗</span>
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-number">02 / HARDWARE</span>
+                            <span class="service-icon">▣</span>
+                        </div>
+
+                        <h3>PC & Printer Assistance</h3>
+
+                        <p>
+                            Practical support with computer peripherals,
+                            printer configuration and device setup.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Explore service <span>↗</span>
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-number">03 / PRODUCTIVITY</span>
+                            <span class="service-icon">▤</span>
+                        </div>
+
+                        <h3>Office & Documentation</h3>
+
+                        <p>
+                            Microsoft Word, Excel, PowerPoint,
+                            document formatting and digital administration.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Explore service <span>↗</span>
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-number">04 / AUTOMATION</span>
+                            <span class="service-icon">⌘</span>
+                        </div>
+
+                        <h3>Python Automation</h3>
+
+                        <p>
+                            Simple scripts and practical automation
+                            to reduce repetitive digital tasks.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Explore service <span>↗</span>
+                        </a>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-number">05 / DIGITAL SERVICES</span>
+                            <span class="service-icon">✳</span>
+                        </div>
+
+                        <h3>CV & Digital Assistance</h3>
+
+                        <p>
+                            CV editing, professional document formatting
+                            and online administrative assistance.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Explore service <span>↗</span>
+                        </a>
+                    </article>
+
+
+                    <article class="service-card service-custom">
+                        <div class="service-top">
+                            <span class="service-number">06 / CUSTOM SOLUTIONS</span>
+                            <span class="service-icon">↗</span>
+                        </div>
+
+                        <h3>Something different?</h3>
+
+                        <p>
+                            Have a digital project or a technical challenge?
+                            Let's discuss what you need.
+                        </p>
+
+                        <a href="#contact" class="service-link">
+                            Start a conversation <span>↗</span>
+                        </a>
+                    </article>
+
+                </div>
+
             </div>
-            <div class="cta-decoration">PD<span>.</span></div>
+        </section>
+
+
+        <!-- EXPERTISE / WINDOWS DEMONSTRATION -->
+        <section class="expertise-section" id="expertise">
+
+            <div class="container expertise-layout">
+
+                <div class="expertise-content">
+
+                    <div class="eyebrow">BEHIND THE SCREEN / 02</div>
+
+                    <h2>
+                        We don't just use technology.
+                        <span>We understand how it works.</span>
+                    </h2>
+
+                    <p>
+                        From operating systems and hardware to software
+                        configuration and everyday troubleshooting,
+                        our approach starts with understanding the problem.
+                    </p>
+
+                    <ul class="expertise-list">
+                        <li><span>01</span> Windows installation & configuration</li>
+                        <li><span>02</span> Software, drivers & troubleshooting</li>
+                        <li><span>03</span> Virtual machines & Linux environments</li>
+                        <li><span>04</span> Basic networking & device configuration</li>
+                    </ul>
+
+                    <a href="#contact" class="text-link">
+                        Discuss your technical needs <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <div class="installation-panel">
+
+                    <div class="panel-header">
+                        <span>PD / INSTALLATION DEMO</span>
+                        <span class="panel-live"><i></i> SIMULATION</span>
+                    </div>
+
+                    <div class="installation-content">
+
+                        <div class="windows-logo">
+                            <span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <div class="installation-title">
+                            <small>OPERATING SYSTEM</small>
+                            <h3>Windows Setup</h3>
+                            <p>A demonstration of a typical installation workflow.</p>
+                        </div>
+
+                        <div class="installation-progress">
+                            <div class="progress-heading">
+                                <span>Installation progress</span>
+                                <strong id="installPercent">72%</strong>
+                            </div>
+
+                            <div class="installation-track">
+                                <span id="installBar"></span>
+                            </div>
+                        </div>
+
+                        <div class="installation-steps">
+                            <div class="install-step completed">
+                                <span>✓</span> Preparing installation
+                            </div>
+                            <div class="install-step completed">
+                                <span>✓</span> System configuration
+                            </div>
+                            <div class="install-step active">
+                                <span>◉</span> Setting up environment
+                            </div>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span>DEMO INTERFACE</span>
+                            <span>POWERED BY PATKOOL DIGITAL</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- WORKFLOW -->
+        <section class="section process-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">HOW WE WORK / 03</div>
+                        <h2>Simple process. <span>Clear results.</span></h2>
+                    </div>
+
+                    <p>
+                        Good service starts with listening,
+                        understanding and delivering the right solution.
+                    </p>
+                </div>
+
+
+                <div class="process-grid">
+
+                    <div class="process-item">
+                        <span class="process-number">01</span>
+                        <h3>We listen.</h3>
+                        <p>Tell us what you need, what isn't working or what you want to achieve.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <span class="process-number">02</span>
+                        <h3>We understand.</h3>
+                        <p>We assess your requirements and discuss a practical approach.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <span class="process-number">03</span>
+                        <h3>We deliver.</h3>
+                        <p>We work towards a suitable solution with clear communication.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PORTFOLIO -->
+        <section class="section work-section" id="work">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">SELECTED PROJECTS / 04</div>
+                        <h2>Ideas turned into <span>digital work.</span></h2>
+                    </div>
+
+                    <p>
+                        A look at practical projects exploring technology,
+                        web development and automation.
+                    </p>
+                </div>
+
+
+                <div class="work-grid">
+
+                    <article class="work-card">
+
+                        <div class="work-preview deskfix-preview">
+                            <div class="preview-window">
+                                <div class="preview-bar">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="preview-content">
+                                    <small>DESKFIX / IT SOLUTIONS</small>
+                                    <strong>Technology<br>made simple.</strong>
+                                    <div class="preview-button">Explore services ↗</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="work-info">
+                            <div>
+                                <span class="work-category">WEB DESIGN / IT SERVICES</span>
+                                <h3>DeskFix</h3>
+                                <p>A responsive website concept for computer support services.</p>
+                            </div>
+
+                            <a href="https://patkool-builds.github.io/deskfix-it-support-website/"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="View DeskFix project">↗</a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="work-card">
+
+                        <div class="work-preview python-preview">
+                            <div class="code-window">
+                                <div class="code-title">file_organizer.py</div>
+                                <div class="code-lines">
+                                    <span><i>01</i> import os</span>
+                                    <span><i>02</i> import shutil</span>
+                                    <span><i>03</i></span>
+                                    <span><i>04</i> def organize_files():</span>
+                                    <span><i>05</i> &nbsp;&nbsp; print("Organizing...")</span>
+                                    <span><i>06</i> &nbsp;&nbsp; return True</span>
+                                    <span><i>07</i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="work-info">
+                            <div>
+                                <span class="work-category">PYTHON / AUTOMATION</span>
+                                <h3>Python File Organizer</h3>
+                                <p>A practical Python project exploring file organization automation.</p>
+                            </div>
+
+                            <span class="project-tag">IN DEVELOPMENT</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="section about-section" id="about">
+
+            <div class="container about-layout">
+
+                <div class="about-visual">
+                    <div class="about-frame">
+                        <span class="about-frame-mark">PD.</span>
+                        <div class="about-orbit orbit-one"></div>
+                        <div class="about-orbit orbit-two"></div>
+                        <div class="about-center">
+                            <span>THINK</span>
+                            <strong>DIGITAL.</strong>
+                            <span>BUILD BEYOND.</span>
+                        </div>
+                        <span class="about-coordinate">INDEPENDENT / DIGITAL / PRACTICAL</span>
+                    </div>
+                </div>
+
+
+                <div class="about-content">
+
+                    <div class="eyebrow">THE THINKING BEHIND THE BRAND / 05</div>
+
+                    <h2>
+                        Built on curiosity.
+                        <span>Driven by solutions.</span>
+                    </h2>
+
+                    <p>
+                        PATKOOL DIGITAL is an independent digital services
+                        brand built around practical technology, continuous
+                        learning and a commitment to making digital tasks easier.
+                    </p>
+
+                    <p>
+                        We believe good technology should be accessible,
+                        understandable and useful. Every project is an
+                        opportunity to solve a problem and create something meaningful.
+                    </p>
+
+                    <a href="#contact" class="btn btn-primary">
+                        Work With Us <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="contact-section" id="contact">
+
+            <div class="container contact-inner">
+
+                <div class="eyebrow">YOUR NEXT STEP / 06</div>
+
+                <h2>
+                    Have a challenge?
+                    <span>Let's solve it.</span>
+                </h2>
+
+                <p>
+                    Whether it's technical support, a digital project
+                    or a simple question, we're ready to hear from you.
+                </p>
+
+                <div class="contact-actions">
+
+                    <a href="mailto:patkooldigital@gmail.com"
+                       class="btn btn-light">
+                        Email PATKOOL DIGITAL <span>↗</span>
+                    </a>
+
+                    <button class="btn btn-outline-light"
+                            id="openAssistant">
+                        Chat with PATKOOL AI <span>✳</span>
+                    </button>
+
+                </div>
+
+                <div class="contact-email">
+                    patkooldigital@gmail.com
+                </div>
+
+            </div>
         </section>
 
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <a href="#" class="logo">PATKOOL<span> DIGITAL</span><i>.</i></a>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <a href="#top" class="brand footer-brand">
+                <span class="brand-symbol">P<span>.</span></span>
+                <span class="brand-name">
+                    PATKOOL
+                    <small>DIGITAL</small>
+                </span>
+            </a>
+
             <p>Think Digital. Build Beyond.</p>
-            <span>© 2026 PATKOOL DIGITAL. All rights reserved.</span>
+
+            <a href="#top" class="back-top">BACK TO TOP ↑</a>
+
         </div>
+
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear">2026</span> PATKOOL DIGITAL. ALL RIGHTS RESERVED.</span>
+            <span>INDEPENDENT DIGITAL SERVICES BRAND.</span>
+        </div>
+
     </footer>
 
+
+    <!-- PATKOOL AI ASSISTANT -->
+    <div class="assistant-widget" id="assistantWidget">
+
+        <button class="assistant-launcher" id="assistantLauncher"
+                aria-label="Open PATKOOL AI assistant"
+                aria-expanded="false">
+
+            <span class="assistant-launcher-icon">✳</span>
+            <span class="assistant-launcher-text">Ask PATKOOL AI</span>
+            <span class="assistant-launcher-dot"></span>
+
+        </button>
+
+
+        <section class="assistant-panel" id="assistantPanel"
+                 aria-label="PATKOOL AI chat assistant"
+                 aria-hidden="true">
+
+            <div class="assistant-header">
+
+                <div class="assistant-identity">
+                    <div class="assistant-avatar">P.</div>
+
+                    <div>
+                        <strong>PATKOOL AI</strong>
+                        <small><span></span> Digital support assistant</small>
+                    </div>
+                </div>
+
+                <button class="assistant-close" id="assistantClose"
+                        aria-label="Close assistant">×</button>
+
+            </div>
+
+
+            <div class="assistant-messages" id="assistantMessages">
+
+                <div class="assistant-date">WELCOME TO PATKOOL DIGITAL</div>
+
+                <div class="chat-message bot-message">
+                    Hey there! 👋 Welcome to PATKOOL DIGITAL.
+
+                    I'm your digital support assistant.
+                    What can I help you with today?
+                </div>
+
+                <div class="chat-suggestions">
+                    <button type="button">Windows installation</button>
+                    <button type="button">IT support</button>
+                    <button type="button">Website enquiry</button>
+                </div>
+
+            </div>
+
+
+            <div class="assistant-voice-status" id="voiceStatus">
+                Voice assistant ready when connected.
+            </div>
+
+
+            <form class="assistant-input-area" id="assistantForm">
+
+                <input type="text" id="assistantInput"
+                       placeholder="Ask us anything..."
+                       autocomplete="off"
+                       aria-label="Type your message">
+
+                <button type="button" class="voice-button"
+                        id="voiceButton" aria-label="Voice input">
+                    <span>🎙</span>
+                </button>
+
+                <button type="submit" class="send-button"
+                        aria-label="Send message">
+                    ↗
+                </button>
+
+            </form>
+
+
+            <div class="assistant-footer">
+                PATKOOL DIGITAL · DIGITAL SUPPORT
+            </div>
+
+        </section>
+
+    </div>
+
+
     <script src="js/script.js"></script>
+
 </body>
 </html>
