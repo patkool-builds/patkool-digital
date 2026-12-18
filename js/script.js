@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     // PATKOOL DIGITAL STARTUP EXPERIENCE
     const startupScreen = document.getElementById("startup-screen");
@@ -93,4 +94,4 @@ document.addEventListener("DOMContentLoaded", () => {
             aiPanel.classList.remove("active");
         });
     }
-
+});
