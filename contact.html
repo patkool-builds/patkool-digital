@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact PATKOOL DIGITAL for IT support, web design, graphic design, automation and digital services in Johannesburg, South Africa.">
+  <meta name="theme-color" content="#071426">
+  <title>Contact Us | PATKOOL DIGITAL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <div class="startup-screen" id="startup-screen">
+    <div class="startup-content">
+      <div class="startup-logo">
+        <span class="logo-symbol">P</span>
+        <span class="logo-name">PATKOOL DIGITAL</span>
+      </div>
+      <p>A LawLessGanG LLC brand</p>
+      <div class="startup-loader">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p id="startup-status">Initialising PATKOOL DIGITAL...</p>
+      <div class="startup-welcome">
+        <h2 id="welcome-heading">Welcome!</h2>
+        <p id="welcome-message">We're happy to have you here. We hope you enjoy our services as much as we'll enjoy bringing them to you.</p>
+      </div>
+    </div>
+    <p class="startup-footer">YOUR DIGITAL EXPERIENCE STARTS HERE</p>
+  </div>
+
+  <div id="website">
+
+    <header class="main-header">
+      <a href="index.html" class="brand">
+        <span class="logo-symbol">P</span>
+        <span>PATKOOL DIGITAL</span>
+      </a>
+
+      <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-navigation" id="main-navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="knowledge.html">Knowledge Hub</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero-section">
+        <div class="hero-background">
+          <div class="hero-grid"></div>
+          <div class="glow"></div>
+        </div>
+
+        <div class="hero-content">
+          <span class="eyebrow">LET'S CONNECT</span>
+          <div class="system-indicator">
+            <span class="status-dot"></span>
+            AVAILABLE FOR ENQUIRIES
+          </div>
+          <h1>Let's make something <span>happen.</span></h1>
+          <p>
+            Have a technical problem, a business idea or a project in mind?
+            Tell us what you need. Let's work out the right solution together.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/27791913425" class="primary-button" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <a href="mailto:patkooldigital@gmail.com" class="secondary-button">Send an Email</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-section">
+        <div class="section-heading">
+          <span class="eyebrow">GET IN TOUCH</span>
+          <h2>We're one message away.</h2>
+          <p>Choose the contact method that works best for you.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="eyebrow">01 / WHATSAPP</span>
+            <h3>Let's talk.</h3>
+            <p>Discuss your project, ask a question or request an initial assessment.</p>
+            <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer" class="secondary-button">Open WhatsApp →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="eyebrow">02 / EMAIL</span>
+            <h3>Send the details.</h3>
+            <p>Ideal for detailed enquiries, project descriptions and business requests.</p>
+            <a href="mailto:patkooldigital@gmail.com" class="secondary-button">Email PATKOOL →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="eyebrow">03 / LOCATION</span>
+            <h3>Johannesburg, SA.</h3>
+            <p>Based in Johannesburg, serving customers across Gauteng through remote and selected on-site services.</p>
+            <span class="small-note">South Africa</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="intro-section">
+        <div class="section-heading">
+          <span class="eyebrow">PROJECT ENQUIRY</span>
+          <h2>Tell us what you're working on.</h2>
+          <p>
+            A little information helps us understand what you need and prepare a suitable response.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <form id="quote-form">
+            <label for="customer-name">Your name</label>
+            <input type="text" id="customer-name" name="name" placeholder="Enter your name" autocomplete="name">
+
+            <label for="customer-contact">Email address or WhatsApp number</label>
+            <input type="text" id="customer-contact" name="contact" placeholder="How can we reach you?">
+
+            <label for="requested-service">What service do you need?</label>
+            <select id="requested-service" name="service">
+              <option value="">Choose a service</option>
+              <option>Computer & IT Support</option>
+              <option>Digital Productivity</option>
+              <option>Graphic Design & Branding</option>
+              <option>Web Design & Development</option>
+              <option>Python & Automation</option>
+              <option>Business IT Assistance</option>
+              <option>Overnight PC Refresh</option>
+              <option>Something else</option>
+            </select>
+
+            <label for="project-details">Tell us a little about your request</label>
+            <textarea id="project-details" name="details" rows="5" placeholder="Describe the problem, project or service you're interested in..."></textarea>
+
+            <label for="preferred-contact">Preferred contact method</label>
+            <select id="preferred-contact" name="preferred-contact">
+              <option value="">Choose your preference</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+              <option>Phone call</option>
+            </select>
+
+            <p class="small-note">
+              Online form submissions are not active yet. Please use WhatsApp or email to send your enquiry directly.
+            </p>
+
+            <button type="button" class="primary-button" disabled>
+              Online requests coming soon
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="why-section">
+        <div class="section-heading">
+          <span class="eyebrow">WHAT HAPPENS NEXT?</span>
+          <h2>A straightforward process.</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="eyebrow">STEP 01</span>
+            <h3>We listen.</h3>
+            <p>We learn about your problem, requirements or project goals.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="eyebrow">STEP 02</span>
+            <h3>We assess.</h3>
+            <p>Where necessary, we assess the work and prepare a clear quotation.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="eyebrow">STEP 03</span>
+            <h3>You approve.</h3>
+            <p>Work only proceeds once the scope, price and arrangements have been agreed.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="eyebrow">STEP 04</span>
+            <h3>We get to work.</h3>
+            <p>We keep you updated and focus on delivering a practical solution.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <span class="eyebrow">PATKOOL DIGITAL</span>
+        <h2>Your next move starts with a conversation.</h2>
+        <p>Let's turn that idea or technical headache into progress.</p>
+        <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer" class="primary-button">Start a WhatsApp Conversation</a>
+      </section>
+
+    </main>
+
+    <footer class="main-footer">
+      <div>
+        <h3>PATKOOL DIGITAL</h3>
+        <p>Practical technology. Creative solutions. Digital progress.</p>
+        <p>A brand of LawLessGanG LLC.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="knowledge.html">Knowledge Hub</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:patkooldigital@gmail.com">patkooldigital@gmail.com</a>
+        <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <p class="footer-bottom">© <span data-current-year>2026</span> PATKOOL DIGITAL. All rights reserved.</p>
+    </footer>
+
+    <button id="ai-assistant-button" aria-label="Open PATKOOL AI">PATKOOL AI</button>
+
+    <div id="ai-assistant-panel" hidden>
+      <button id="ai-close-button" aria-label="Close assistant">×</button>
+      <h3>PATKOOL AI</h3>
+      <p>Your digital assistant is currently being developed. In the meantime, contact us through WhatsApp or email.</p>
+      <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Talk to our team</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
