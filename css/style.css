@@ -1717,3 +1717,342 @@ a:focus-visible {
     visibility: hidden;
     pointer-events: none;
 }
+/* =====================================================
+   PATKOOL DIGITAL — VISUAL EXPERIENCE UPGRADE
+   Animated atmosphere, network effects and depth
+===================================================== */
+
+/* GLOBAL ANIMATED BACKGROUND */
+body {
+    position: relative;
+    isolation: isolate;
+    background: #050d1b;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, .16), transparent 35%),
+        radial-gradient(circle at 85% 65%, rgba(6, 182, 212, .11), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, .10), transparent 45%);
+    animation: atmosphereMove 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .18;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, .08) 1px, transparent 1px);
+    background-size: 55px 55px;
+    animation: gridDrift 35s linear infinite;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* ANIMATED HERO BACKGROUND */
+.hero-section {
+    isolation: isolate;
+}
+
+.hero-background {
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hero-grid {
+    animation: gridDrift 30s linear infinite;
+}
+
+.hero-background .glow {
+    top: 10%;
+    right: 10%;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, .23);
+    filter: blur(100px);
+    animation: glowFloat 9s ease-in-out infinite alternate;
+}
+
+.hero-background::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 30%;
+    left: 12%;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow:
+        0 0 15px #38bdf8,
+        100px 120px 0 rgba(56, 189, 248, .5),
+        280px -60px 0 rgba(59, 130, 246, .6),
+        520px 220px 0 rgba(56, 189, 248, .5),
+        700px -100px 0 rgba(59, 130, 246, .5);
+    animation: particleDrift 12s ease-in-out infinite alternate;
+}
+
+/* DEPTH AND MOVEMENT */
+.founder-image-container {
+    animation: founderFloat 7s ease-in-out infinite;
+}
+
+.visual-glow {
+    animation: glowFloat 8s ease-in-out infinite alternate;
+}
+
+.floating-info {
+    animation: floatingCard 5s ease-in-out infinite;
+}
+
+.floating-info-bottom {
+    animation-delay: -2.5s;
+}
+
+/* GLASS-LIKE SERVICE CARDS */
+.service-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 39, 67, .82),
+            rgba(9, 25, 45, .72)
+        );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+}
+
+.service-card:hover {
+    transform: translateY(-9px) scale(1.01);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .28),
+        0 0 25px rgba(37, 99, 235, .12);
+}
+
+/* ANIMATED STARTUP SCREEN */
+.startup-screen {
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(37, 99, 235, .28), transparent 55%),
+        linear-gradient(145deg, #020817, #081a32 60%, #020817);
+    transition: opacity .9s ease, visibility .9s ease;
+}
+
+.startup-screen::before {
+    background-size: 45px 45px;
+    animation: gridDrift 25s linear infinite;
+}
+
+.startup-logo .logo-symbol {
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.startup-loader {
+    animation: loaderGlow 2s ease-in-out infinite;
+}
+
+.startup-screen.startup-ready {
+    background:
+        radial-gradient(ellipse at center, rgba(37, 99, 235, .38), transparent 65%),
+        #020817;
+}
+
+.startup-screen.startup-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* SECTION ATMOSPHERE */
+.intro-section,
+.services-preview,
+.why-section,
+.knowledge-preview,
+.final-cta {
+    position: relative;
+}
+
+.services-preview {
+    background:
+        radial-gradient(ellipse at 15% 30%, rgba(37, 99, 235, .12), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(6, 182, 212, .08), transparent 40%),
+        #071426;
+}
+
+.overnight-section {
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(37, 99, 235, .24), transparent 55%),
+        linear-gradient(120deg, #08172a, #0b1e36);
+}
+
+/* TASKBAR LIGHT */
+.desktop-taskbar {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    backdrop-filter: blur(16px);
+}
+
+.taskbar-logo {
+    animation: logoPulse 4s ease-in-out infinite;
+}
+
+/* BUTTON INTERACTIONS */
+.primary-button,
+.secondary-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .22),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .65s ease;
+}
+
+.primary-button:hover::after {
+    left: 150%;
+}
+
+/* KEYFRAME ANIMATIONS */
+@keyframes atmosphereMove {
+    from {
+        transform: scale(1);
+        filter: hue-rotate(0deg);
+    }
+    to {
+        transform: scale(1.12);
+        filter: hue-rotate(15deg);
+    }
+}
+
+@keyframes gridDrift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 55px 55px;
+    }
+}
+
+@keyframes glowFloat {
+    from {
+        transform: translate(0, 0) scale(.9);
+        opacity: .55;
+    }
+    to {
+        transform: translate(-35px, 25px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes particleDrift {
+    from {
+        transform: translate(0, 0);
+        opacity: .45;
+    }
+    to {
+        transform: translate(25px, -35px);
+        opacity: 1;
+    }
+}
+
+@keyframes founderFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatingCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        box-shadow: 0 0 18px rgba(37, 99, 235, .25);
+    }
+    50% {
+        box-shadow:
+            0 0 35px rgba(37, 99, 235, .65),
+            0 0 55px rgba(56, 189, 248, .2);
+    }
+}
+
+@keyframes loaderGlow {
+    0%, 100% {
+        opacity: .7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* MOBILE PERFORMANCE */
+@media (max-width: 768px) {
+    body::after {
+        background-size: 40px 40px;
+        opacity: .10;
+    }
+
+    .hero-background .glow {
+        width: 220px;
+        height: 220px;
+        filter: blur(75px);
+    }
+
+    .founder-image-container {
+        animation-duration: 9s;
+    }
+
+    .floating-info {
+        animation-duration: 7s;
+    }
+}
+
+/* ACCESSIBILITY: RESPECT REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .hero-grid,
+    .hero-background .glow,
+    .hero-background::after,
+    .founder-image-container,
+    .visual-glow,
+    .floating-info,
+    .startup-logo .logo-symbol,
+    .startup-loader,
+    .startup-screen::before,
+    .taskbar-logo {
+        animation: none !important;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
