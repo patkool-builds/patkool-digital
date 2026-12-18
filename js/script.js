@@ -93,4 +93,4 @@ document.addEventListener("DOMContentLoaded", () => {
             aiPanel.classList.remove("active");
         });
     }
-});
+
