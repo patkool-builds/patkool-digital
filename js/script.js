@@ -1,28 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // PATKOOL DIGITAL STARTUP EXPERIENCE
     const startupScreen = document.getElementById("startup-screen");
     const startupStatus = document.getElementById("startup-status");
     const welcomeHeading = document.getElementById("welcome-heading");
     const welcomeMessage = document.getElementById("welcome-message");
 
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const navigation = document.getElementById("main-navigation");
-
-    const aiButton = document.getElementById("ai-assistant-button");
-    const aiPanel = document.getElementById("ai-assistant-panel");
-    const aiCloseButton = document.getElementById("ai-close-button");
-
-    // WELCOME EXPERIENCE
     function startWelcomeExperience() {
         if (!startupScreen) return;
 
-        let isReturningVisitor = false;
-        let hasSeenStartup = false;
+        let returningVisitor = false;
+        let startupAlreadyShown = false;
 
         try {
-            isReturningVisitor =
+            returningVisitor =
                 localStorage.getItem("patkoolVisitor") === "true";
 
-            hasSeenStartup =
+            startupAlreadyShown =
                 sessionStorage.getItem("patkoolStartupShown") === "true";
 
             localStorage.setItem("patkoolVisitor", "true");
@@ -32,136 +25,72 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (welcomeHeading) {
-            welcomeHeading.textContent = isReturningVisitor
+            welcomeHeading.textContent = returningVisitor
                 ? "Welcome back!"
                 : "Welcome!";
         }
 
         if (welcomeMessage) {
             welcomeMessage.textContent =
-                "We're happy to have you here. We hope you enjoy our services as much as we'll enjoy bringing them to you.";
+                "Your digital workspace is ready. Welcome to PATKOOL DIGITAL.";
         }
 
-        // Returning visitors who already saw the startup this session
-        // go straight into the website.
-        if (hasSeenStartup) {
+        if (startupAlreadyShown) {
             startupScreen.classList.add("startup-hidden");
             return;
         }
 
-        const loadingMessages = [
-            "Initialising PATKOOL DIGITAL...",
-            "Preparing your digital experience...",
-            "Connecting the dots...",
+        const messages = [
+            "Powering up PATKOOL DIGITAL...",
+            "Loading your digital workspace...",
+            "Preparing your applications...",
             "Almost ready..."
         ];
 
-        let messageIndex = 0;
+        let currentMessage = 0;
 
         if (startupStatus) {
-            startupStatus.textContent = loadingMessages[0];
+            startupStatus.textContent = messages[0];
         }
 
-        const messageInterval = setInterval(() => {
-            messageIndex++;
+        const bootInterval = setInterval(() => {
+            currentMessage++;
 
-            if (messageIndex < loadingMessages.length) {
+            if (currentMessage < messages.length) {
                 if (startupStatus) {
-                    startupStatus.textContent =
-                        loadingMessages[messageIndex];
+                    startupStatus.textContent = messages[currentMessage];
                 }
-            } else {
-                clearInterval(messageInterval);
-
-                startupScreen.classList.add("startup-ready");
-
-                setTimeout(() => {
-                    startupScreen.classList.add("startup-hidden");
-                }, 2200);
+                return;
             }
-        }, 850);
+
+            clearInterval(bootInterval);
+
+            startupScreen.classList.add("startup-ready");
+
+            setTimeout(() => {
+                startupScreen.classList.add("startup-hidden");
+            }, 1600);
+
+        }, 900);
     }
 
     startWelcomeExperience();
 
-    // MOBILE NAVIGATION
-    if (mobileMenuButton && navigation) {
-        mobileMenuButton.addEventListener("click", () => {
-            const isOpen =
-                navigation.classList.toggle("navigation-open");
 
-            mobileMenuButton.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-        });
+    // AI ASSISTANT PANEL
+    const aiButton = document.getElementById("ai-assistant-button");
+    const aiPanel = document.getElementById("ai-assistant-panel");
+    const aiCloseButton = document.getElementById("ai-close-button");
 
-        navigation.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-                navigation.classList.remove("navigation-open");
-                mobileMenuButton.setAttribute("aria-expanded", "false");
-            });
-        });
-    }
-
-    // PATKOOL AI PANEL
-    function openAIPanel() {
-        if (!aiPanel) return;
-
-        aiPanel.hidden = false;
-        aiPanel.classList.add("ai-panel-open");
-
-        if (aiButton) {
-            aiButton.setAttribute("aria-expanded", "true");
-        }
-    }
-
-    function closeAIPanel() {
-        if (!aiPanel) return;
-
-        aiPanel.classList.remove("ai-panel-open");
-        aiPanel.hidden = true;
-
-        if (aiButton) {
-            aiButton.setAttribute("aria-expanded", "false");
-        }
-    }
-
-    if (aiButton) {
+    if (aiButton && aiPanel) {
         aiButton.addEventListener("click", () => {
-            if (aiPanel && !aiPanel.hidden) {
-                closeAIPanel();
-            } else {
-                openAIPanel();
-            }
+            aiPanel.classList.toggle("active");
         });
     }
 
-    if (aiCloseButton) {
-        aiCloseButton.addEventListener("click", closeAIPanel);
+    if (aiCloseButton && aiPanel) {
+        aiCloseButton.addEventListener("click", () => {
+            aiPanel.classList.remove("active");
+        });
     }
-
-    // CLOSE AI PANEL WITH ESCAPE
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeAIPanel();
-
-            if (navigation) {
-                navigation.classList.remove("navigation-open");
-            }
-
-            if (mobileMenuButton) {
-                mobileMenuButton.setAttribute("aria-expanded", "false");
-            }
-        }
-    });
-
-    // AUTOMATIC CURRENT YEAR
-    const yearElements = document.querySelectorAll("[data-current-year]");
-
-    yearElements.forEach((element) => {
-        element.textContent = new Date().getFullYear();
-    });
-
-    console.log("PATKOOL DIGITAL system initialised successfully.");
 });
