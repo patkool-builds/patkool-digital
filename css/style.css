@@ -1702,3 +1702,18 @@ a:focus-visible {
     }
 
 }
+/* =========================================
+   STARTUP SCREEN EXIT FIX
+========================================= */
+
+.startup-screen {
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.startup-screen.startup-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
