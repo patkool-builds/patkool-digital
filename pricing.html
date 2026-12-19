@@ -1,387 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Complete PATKOOL DIGITAL pricing catalogue. Computer support, digital services, web development, branding and automation in South Africa.">
-    <meta name="theme-color" content="#071426">
-    <title>Pricing Application | PATKOOL DIGITAL</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061326">
+<meta name="description" content="PATKOOL DIGITAL service pricing catalogue. Transparent prices for IT support, digital productivity, graphic design and web development.">
+<title>Services & Prices | PATKOOL DIGITAL</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+    --p-navy:#061326;
+    --p-panel:#0c203b;
+    --p-panel2:#102b49;
+    --p-blue:#147cff;
+    --p-cyan:#27d9ff;
+    --p-white:#f4f8ff;
+    --p-muted:#9db0c8;
+    --p-border:rgba(119,169,224,.19);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p-navy);color:var(--p-white);font-family:"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.catalogue{min-height:100vh;background:radial-gradient(ellipse at 80% 0%,rgba(20,124,255,.13),transparent 40%),var(--p-navy)}
+.catalogue-topbar{height:65px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 5%;background:#040e1d;border-bottom:1px solid var(--p-border)}
+.catalogue-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.3px;font-size:13px}
+.catalogue-logo{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,var(--p-blue),var(--p-cyan));font-size:19px}
+.catalogue-brand small{display:block;color:var(--p-cyan);font-size:9px;letter-spacing:3px}
+.catalogue-top-right{display:flex;align-items:center;gap:20px;color:var(--p-muted);font-size:11px}
+.catalogue-top-right a:hover{color:var(--p-cyan)}
+.catalogue-shell{width:min(1160px,94%);margin:0 auto;padding:38px 0 60px}
+.catalogue-breadcrumb{font-size:10px;letter-spacing:1.5px;color:#7892b0;margin-bottom:25px}
+.catalogue-breadcrumb span{color:var(--p-cyan);padding:0 7px}
+.catalogue-hero{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:30px}
+.catalogue-eyebrow{color:var(--p-cyan);font-size:10px;font-weight:800;letter-spacing:2.5px}
+.catalogue-hero h1{font-size:clamp(30px,5vw,45px);margin:10px 0;line-height:1.1}
+.catalogue-hero h1 span{color:var(--p-cyan)}
+.catalogue-hero p{max-width:600px;color:var(--p-muted);font-size:13px;line-height:1.8;margin:0}
+.catalogue-count{min-width:125px;padding:19px;border:1px solid var(--p-border);border-radius:12px;background:rgba(12,32,59,.8);text-align:center}
+.catalogue-count strong{display:block;font-size:31px;color:var(--p-cyan)}
+.catalogue-count span{font-size:9px;color:var(--p-muted);letter-spacing:1px}
+.catalogue-notice{padding:16px 19px;margin:25px 0 30px;border:1px solid rgba(39,217,255,.2);border-left:3px solid var(--p-cyan);border-radius:9px;background:rgba(20,124,255,.08);color:#c8d9ec;font-size:12px;line-height:1.8}
+.catalogue-notice strong{color:white}
+.catalogue-toolbar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.catalogue-toolbar h2{font-size:19px;margin:7px 0 0}
+.catalogue-search{width:min(330px,100%);display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-panel)}
+.catalogue-search span{color:var(--p-cyan);font-size:19px}
+.catalogue-search input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:12px}
+.catalogue-search input::placeholder{color:#7892b0}
+.catalogue-filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 25px}
+.catalogue-filter{padding:9px 13px;border:1px solid var(--p-border);border-radius:7px;background:var(--p-panel);color:#b9cce0;font-size:11px;transition:.2s}
+.catalogue-filter:hover,.catalogue-filter.active{background:rgba(20,124,255,.2);border-color:rgba(39,217,255,.45);color:white}
+.catalogue-results{display:flex;justify-content:space-between;gap:12px;margin:0 0 13px;color:var(--p-muted);font-size:10px;letter-spacing:.8px}
+.catalogue-category{margin:0 0 25px;border:1px solid var(--p-border);border-radius:12px;overflow:hidden;background:rgba(8,26,48,.83)}
+.catalogue-category-heading{display:flex;align-items:center;gap:13px;padding:18px 20px;background:linear-gradient(100deg,#102b49,#0a1d36);border-bottom:1px solid var(--p-border)}
+.catalogue-category-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;background:rgba(20,124,255,.2);color:var(--p-cyan);font-size:20px}
+.catalogue-category-heading h2{font-size:15px;margin:0 0 5px}
+.catalogue-category-heading p{font-size:10px;color:var(--p-muted);margin:0}
+.catalogue-category-heading small{margin-left:auto;color:var(--p-cyan);font-size:9px;letter-spacing:1px;white-space:nowrap}
+.catalogue-table{width:100%;border-collapse:collapse}
+.catalogue-table th{padding:12px 20px;text-align:left;background:rgba(4,14,29,.55);color:#829bb8;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.catalogue-table th:last-child,.catalogue-table td:last-child{text-align:right;width:32%}
+.catalogue-table td{padding:14px 20px;border-top:1px solid rgba(119,169,224,.1);font-size:12px}
+.catalogue-table tr:hover td{background:rgba(20,124,255,.055)}
+.catalogue-table td:last-child{color:var(--p-cyan);font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.catalogue-table tr[hidden]{display:none}
+.catalogue-empty{padding:35px;text-align:center;color:var(--p-muted);font-size:13px}
+.catalogue-policy{margin-top:35px;padding:25px;border:1px solid var(--p-border);border-radius:12px;background:linear-gradient(120deg,rgba(16,43,73,.8),rgba(8,26,48,.7))}
+.catalogue-policy h2{font-size:20px;margin:8px 0}
+.catalogue-policy>p{font-size:12px;color:var(--p-muted);line-height:1.8}
+.catalogue-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:22px}
+.catalogue-step{padding:14px;border:1px solid var(--p-border);border-radius:8px;background:rgba(4,14,29,.35)}
+.catalogue-step strong{display:block;color:var(--p-cyan);font-size:11px;margin-bottom:7px}
+.catalogue-step span{color:var(--p-muted);font-size:10px;line-height:1.6}
+.catalogue-cta{margin-top:30px;padding:30px 20px;text-align:center;border:1px solid rgba(39,217,255,.2);border-radius:12px;background:radial-gradient(ellipse at center,rgba(20,124,255,.18),transparent 75%),#091a30}
+.catalogue-cta h2{font-size:23px;margin:8px 0}
+.catalogue-cta p{color:var(--p-muted);font-size:12px;line-height:1.7}
+.catalogue-button{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:12px 19px;border-radius:7px;background:linear-gradient(110deg,var(--p-blue),#16a5e9);color:white;font-size:11px;font-weight:800}
+.catalogue-button:hover{color:#061326;background:var(--p-cyan)}
+.catalogue-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:20px 5%;border-top:1px solid var(--p-border);background:#040e1d;color:#8197b2;font-size:10px}
+.catalogue-footer strong{color:#dceaff}
+@media(max-width:700px){
+ .catalogue-topbar{padding:0 4%;height:58px}
+ .catalogue-top-right{gap:10px;font-size:10px}
+ .catalogue-shell{width:92%;padding-top:25px}
+ .catalogue-hero{align-items:flex-start}
+ .catalogue-count{min-width:85px;padding:12px 8px}
+ .catalogue-count strong{font-size:25px}
+ .catalogue-toolbar{align-items:stretch;flex-direction:column}
+ .catalogue-search{width:100%}
+ .catalogue-category-heading{padding:14px}
+ .catalogue-category-heading small{font-size:8px}
+ .catalogue-table th,.catalogue-table td{padding:12px 13px}
+ .catalogue-table td{font-size:11px}
+ .catalogue-table th:last-child,.catalogue-table td:last-child{width:37%}
+ .catalogue-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:390px){
+ .catalogue-brand{font-size:11px}
+ .catalogue-top-right a:first-child{display:none}
+ .catalogue-hero{flex-direction:column}
+ .catalogue-count{display:flex;align-items:center;gap:10px;text-align:left}
+ .catalogue-count strong{font-size:22px}
+ .catalogue-category-heading p{max-width:220px;line-height:1.5}
+ .catalogue-table th,.catalogue-table td{padding:11px 9px;font-size:10px}
+ .catalogue-steps{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
-<body class="price-app-body">
+<body>
+<div class="catalogue">
 
-<div id="startup-screen" class="startup-screen">
-    <div class="startup-content">
-        <div class="startup-logo">
-            <span class="logo-symbol">P</span>
-            <span class="logo-name">PATKOOL DIGITAL</span>
+<header class="catalogue-topbar">
+    <a class="catalogue-brand" href="index.html">
+        <span class="catalogue-logo">P</span>
+        <span>PATKOOL DIGITAL<small>SERVICE CATALOGUE</small></span>
+    </a>
+    <nav class="catalogue-top-right">
+        <a href="index.html">← Desktop</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+</header>
+
+<main class="catalogue-shell">
+
+    <div class="catalogue-breadcrumb">PATKOOL DIGITAL <span>/</span> SERVICES <span>/</span> PRICES</div>
+
+    <section class="catalogue-hero">
+        <div>
+            <span class="catalogue-eyebrow">STRAIGHTFORWARD. TRANSPARENT. PROFESSIONAL.</span>
+            <h1>Services <span>& Prices.</span></h1>
+            <p>Explore our services and standard price ranges. Every project is assessed according to its requirements, complexity and scope before a final quotation is confirmed.</p>
         </div>
-        <p>A LawLessGanG LLC company</p>
-        <div class="startup-loader">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
+        <div class="catalogue-count">
+            <strong>36</strong>
+            <span>APPROVED SERVICES</span>
         </div>
-        <p id="startup-status">Initialising PATKOOL DIGITAL...</p>
-        <div class="startup-welcome">
-            <h2 id="welcome-heading">Welcome!</h2>
-            <p id="welcome-message"></p>
-        </div>
-    </div>
-    <p class="startup-footer">POWERING YOUR DIGITAL WORLD</p>
-</div>
+    </section>
 
-<div id="website" class="price-app">
-
-    <header class="price-app-topbar">
-        <a href="index.html" class="price-app-brand">
-            <span class="price-app-logo">P</span>
-            <span>PATKOOL DIGITAL</span>
-        </a>
-        <div class="price-app-top-label">PRICING CENTER / APPLICATION</div>
-        <div class="price-app-top-status">
-            <span class="status-dot"></span> SYSTEM ONLINE
-        </div>
-        <div class="price-window-controls">
-            <button aria-label="Minimise" onclick="history.back()">−</button>
-            <button aria-label="Maximise" onclick="document.documentElement.requestFullscreen?.()">□</button>
-            <a href="index.html" aria-label="Close">×</a>
-        </div>
-    </header>
-
-    <div class="price-app-layout">
-
-        <aside class="price-sidebar">
-            <div class="price-sidebar-heading">
-                <span>WORKSPACE</span>
-                <small>PRICING APPLICATION</small>
-            </div>
-
-            <a href="index.html" class="price-nav-link">⌂ <span>Desktop</span></a>
-
-            <div class="price-nav-divider"></div>
-            <span class="price-nav-caption">CATALOGUE</span>
-
-            <button class="price-filter active" data-category="all">
-                <span>▦</span> All services
-                <small>59</small>
-            </button>
-            <button class="price-filter" data-category="computer">
-                <span>▣</span> Computer & IT
-            </button>
-            <button class="price-filter" data-category="productivity">
-                <span>▤</span> Digital productivity
-            </button>
-            <button class="price-filter" data-category="design">
-                <span>✧</span> Design & branding
-            </button>
-            <button class="price-filter" data-category="web">
-                <span>◎</span> Web development
-            </button>
-            <button class="price-filter" data-category="python">
-                <span>⌘</span> Python & automation
-            </button>
-            <button class="price-filter" data-category="business">
-                <span>▥</span> Business IT
-            </button>
-
-            <div class="price-sidebar-bottom">
-                <span class="status-dot"></span>
-                <span>Pricing information</span>
-                <small>South Africa · ZAR</small>
-            </div>
-        </aside>
-
-        <main class="price-main">
-
-            <div class="price-breadcrumb">
-                DESKTOP <span>/</span> BUSINESS APPLICATIONS <span>/</span> PRICING
-            </div>
-
-            <section class="price-welcome">
-                <div>
-                    <span class="price-eyebrow">PATKOOL DIGITAL / SERVICE CATALOGUE</span>
-                    <h1>Pricing <span>Center.</span></h1>
-                    <p>
-                        Clear starting ranges for practical digital solutions.
-                        Find a service, explore its pricing and request a personalised quotation.
-                    </p>
-                </div>
-                <div class="price-total">
-                    <strong>59</strong>
-                    <span>LISTED SERVICES</span>
-                </div>
-            </section>
-
-            <section class="price-launch">
-                <div class="price-launch-icon">✦</div>
-                <div class="price-launch-copy">
-                    <span>JANUARY INTRODUCTORY CAMPAIGN</span>
-                    <h2>A special welcome for our first 30 customers.</h2>
-                    <p>
-                        Selected introductory rates are available during January
-                        for eligible services. Customers may book multiple eligible
-                        services. Standard pricing applies from February.
-                    </p>
-                    <div class="price-launch-examples">
-                        <div>
-                            <small>CV SERVICES</small>
-                            <strong>R50 – R100</strong>
-                            <span>Introductory range</span>
-                        </div>
-                        <div>
-                            <small>WINDOWS INSTALLATION</small>
-                            <strong>R250 – R350</strong>
-                            <span>Introductory range</span>
-                        </div>
-                    </div>
-                    <a href="contact.html" class="price-quote-button">
-                        Enquire about the launch offer →
-                    </a>
-                    <small class="price-launch-note">
-                        First 30 new customers. Eligibility and final pricing are confirmed by quotation.
-                    </small>
-                </div>
-            </section>
-
-            <section class="price-toolbar">
-                <div>
-                    <span class="price-eyebrow">SERVICE DATABASE</span>
-                    <h2>Browse the catalogue</h2>
-                </div>
-                <label class="price-search">
-                    <span>⌕</span>
-                    <input id="price-search" type="search"
-                        placeholder="Search services..." aria-label="Search services">
-                </label>
-            </section>
-
-            <div class="price-results-bar">
-                <span id="price-result-count">Showing 59 services</span>
-                <span>ALL PRICES IN SOUTH AFRICAN RAND (ZAR)</span>
-            </div>
-
-            <div id="price-catalogue">
-
-                <section class="price-category" data-section="computer">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">▣</span>
-                        <div>
-                            <h2>Computer & IT Support</h2>
-                            <p>Practical support for computers, devices and connectivity.</p>
-                        </div>
-                        <span class="price-category-count">11 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>Initial device inspection</h3><p>Initial assessment of your computer or device.</p></div><strong>FREE</strong></article>
-                        <article class="price-service"><div><h3>Windows installation / reinstallation</h3><p>Fresh Windows installation and setup assistance.</p></div><strong>R450 – R750</strong></article>
-                        <article class="price-service"><div><h3>Windows updates and optimisation</h3><p>System updates and performance optimisation.</p></div><strong>R350 – R650</strong></article>
-                        <article class="price-service"><div><h3>Software installation and configuration</h3><p>Installation and setup of supported software.</p></div><strong>R150 – R350</strong></article>
-                        <article class="price-service"><div><h3>Driver installation and troubleshooting</h3><p>Device driver setup and related troubleshooting.</p></div><strong>R200 – R450</strong></article>
-                        <article class="price-service"><div><h3>PC performance troubleshooting</h3><p>Investigating slow performance and system issues.</p></div><strong>R300 – R600</strong></article>
-                        <article class="price-service"><div><h3>Virus / malware assessment and cleanup</h3><p>Assessment and cleanup of supported malware issues.</p></div><strong>R350 – R750</strong></article>
-                        <article class="price-service"><div><h3>Printer installation and configuration</h3><p>Printer installation and connection assistance.</p></div><strong>R250 – R450</strong></article>
-                        <article class="price-service"><div><h3>Basic network / Wi-Fi troubleshooting</h3><p>Basic connectivity and network troubleshooting.</p></div><strong>R300 – R600</strong></article>
-                        <article class="price-service"><div><h3>Data backup assistance</h3><p>Assistance backing up important files and data.</p></div><strong>R250 – R500</strong></article>
-                        <article class="price-service"><div><h3>Remote IT support</h3><p>Remote troubleshooting and technical assistance.</p></div><strong>R250 – R350 <small>/ hour</small></strong></article>
-                    </div>
-                </section>
-
-                <section class="price-category" data-section="productivity">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">▤</span>
-                        <div>
-                            <h2>Digital Productivity</h2>
-                            <p>Professional documents, office tools and digital administration.</p>
-                        </div>
-                        <span class="price-category-count">9 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>CV design and formatting</h3><p>Clean, professional CV presentation.</p></div><strong>R150 – R300</strong></article>
-                        <article class="price-service"><div><h3>Professional CV redesign</h3><p>Redesign and improve the overall CV layout.</p></div><strong>R250 – R450</strong></article>
-                        <article class="price-service"><div><h3>Cover letter formatting</h3><p>Professional cover letter layout and formatting.</p></div><strong>R100 – R200</strong></article>
-                        <article class="price-service"><div><h3>Word document formatting</h3><p>Formatting and presentation of Word documents.</p></div><strong>R100 – R350</strong></article>
-                        <article class="price-service"><div><h3>Excel spreadsheet setup</h3><p>Spreadsheet structure, layout and basic formulas.</p></div><strong>R200 – R500</strong></article>
-                        <article class="price-service"><div><h3>PowerPoint presentation</h3><p>Professional presentation design and formatting.</p></div><strong>R250 – R700</strong></article>
-                        <article class="price-service"><div><h3>PDF editing and formatting</h3><p>PDF layout adjustments and formatting.</p></div><strong>R100 – R350</strong></article>
-                        <article class="price-service"><div><h3>Business document templates</h3><p>Reusable templates for everyday business documents.</p></div><strong>R250 – R600</strong></article>
-                        <article class="price-service"><div><h3>General digital administration</h3><p>Digital administrative and document assistance.</p></div><strong>R150 – R250 <small>/ hour</small></strong></article>
-                    </div>
-                </section>
-
-                <section class="price-category" data-section="design">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">✧</span>
-                        <div>
-                            <h2>Graphic Design & Branding</h2>
-                            <p>Visual identity and creative materials for businesses.</p>
-                        </div>
-                        <span class="price-category-count">12 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>Logo design</h3><p>Original logo design for your brand.</p></div><strong>R500 – R1,200</strong></article>
-                        <article class="price-service"><div><h3>Logo redesign</h3><p>Refresh and improve an existing logo.</p></div><strong>R350 – R850</strong></article>
-                        <article class="price-service"><div><h3>Business card design</h3><p>Professional business card artwork.</p></div><strong>R200 – R400</strong></article>
-                        <article class="price-service"><div><h3>Digital flyer</h3><p>Promotional flyer for digital distribution.</p></div><strong>R250 – R450</strong></article>
-                        <article class="price-service"><div><h3>Print-ready flyer</h3><p>Flyer artwork prepared for printing.</p></div><strong>R350 – R650</strong></article>
-                        <article class="price-service"><div><h3>Poster design</h3><p>Promotional and informational poster artwork.</p></div><strong>R300 – R600</strong></article>
-                        <article class="price-service"><div><h3>Social media post</h3><p>Individual branded social media graphic.</p></div><strong>R150 – R250</strong></article>
-                        <article class="price-service"><div><h3>Social media pack (5 designs)</h3><p>Five coordinated branded social media designs.</p></div><strong>R600 – R1,000</strong></article>
-                        <article class="price-service"><div><h3>Business letterhead</h3><p>Branded business correspondence layout.</p></div><strong>R200 – R350</strong></article>
-                        <article class="price-service"><div><h3>Email signature</h3><p>Professional branded email signature.</p></div><strong>R150 – R300</strong></article>
-                        <article class="price-service"><div><h3>Company profile design</h3><p>Designed company profile document.</p></div><strong>R800 – R1,800</strong></article>
-                        <article class="price-service"><div><h3>Complete starter brand identity</h3><p>A coordinated starter identity for your business.</p></div><strong>R1,500 – R3,000</strong></article>
-                    </div>
-                </section>
-
-                <section class="price-category" data-section="web">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">◎</span>
-                        <div>
-                            <h2>Web Design & Development</h2>
-                            <p>Modern websites and practical online business solutions.</p>
-                        </div>
-                        <span class="price-category-count">11 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>Single-page landing website</h3><p>A focused landing page for a business or campaign.</p></div><strong>R1,500 – R3,000</strong></article>
-                        <article class="price-service"><div><h3>Basic business website (3–5 pages)</h3><p>A professional small-business website.</p></div><strong>R4,000 – R7,500</strong></article>
-                        <article class="price-service"><div><h3>Professional business website (5–8 pages)</h3><p>A larger business website with expanded content.</p></div><strong>R7,000 – R12,000</strong></article>
-                        <article class="price-service"><div><h3>Portfolio website</h3><p>A website showcasing work, skills and projects.</p></div><strong>R3,000 – R6,000</strong></article>
-                        <article class="price-service"><div><h3>Website redesign</h3><p>Visual and structural improvement of an existing website.</p></div><strong>R1,500 – R5,000</strong></article>
-                        <article class="price-service"><div><h3>Website maintenance</h3><p>Ongoing website maintenance and updates.</p></div><strong>R350 – R750 <small>/ month</small></strong></article>
-                        <article class="price-service"><div><h3>Additional website page</h3><p>An extra page added to an existing website project.</p></div><strong>R400 – R800</strong></article>
-                        <article class="price-service"><div><h3>Basic contact form integration</h3><p>Contact form setup, subject to supported backend services.</p></div><strong>R350 – R700</strong></article>
-                        <article class="price-service"><div><h3>WhatsApp integration</h3><p>WhatsApp contact links and website integration.</p></div><strong>R200 – R400</strong></article>
-                        <article class="price-service"><div><h3>Basic SEO setup</h3><p>Foundational search engine optimisation setup.</p></div><strong>R500 – R1,000</strong></article>
-                        <article class="price-service"><div><h3>E-commerce website</h3><p>Online store pricing depends on requirements and scope.</p></div><strong>From R8,000</strong></article>
-                    </div>
-                </section>
-
-                <section class="price-category" data-section="python">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">⌘</span>
-                        <div>
-                            <h2>Python & Automation</h2>
-                            <p>Small scripts and automation that reduce repetitive work.</p>
-                        </div>
-                        <span class="price-category-count">8 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>Simple Python script</h3><p>A small custom Python utility or script.</p></div><strong>R350 – R800</strong></article>
-                        <article class="price-service"><div><h3>File and folder automation</h3><p>Automating common file and folder operations.</p></div><strong>R500 – R1,200</strong></article>
-                        <article class="price-service"><div><h3>File organisation tool</h3><p>A tool to sort and organise files.</p></div><strong>R500 – R1,000</strong></article>
-                        <article class="price-service"><div><h3>Excel / CSV automation</h3><p>Automating supported spreadsheet and CSV tasks.</p></div><strong>R600 – R1,500</strong></article>
-                        <article class="price-service"><div><h3>Data cleaning scripts</h3><p>Scripts to clean and organise structured data.</p></div><strong>R500 – R1,500</strong></article>
-                        <article class="price-service"><div><h3>Repetitive task automation</h3><p>Automating suitable recurring computer tasks.</p></div><strong>R800 – R2,000</strong></article>
-                        <article class="price-service"><div><h3>Custom Python automation</h3><p>Custom automation based on project requirements.</p></div><strong>R1,500 – R4,000</strong></article>
-                        <article class="price-service"><div><h3>Larger Python projects</h3><p>Complex projects assessed individually.</p></div><strong>Custom quotation</strong></article>
-                    </div>
-                </section>
-
-                <section class="price-category" data-section="business">
-                    <div class="price-category-heading">
-                        <span class="price-category-icon">▥</span>
-                        <div>
-                            <h2>Business IT Assistance</h2>
-                            <p>Practical technology setup and support for small businesses.</p>
-                        </div>
-                        <span class="price-category-count">8 SERVICES</span>
-                    </div>
-                    <div class="price-service-list">
-                        <article class="price-service"><div><h3>Small-business IT assessment</h3><p>Initial consultation to understand business technology needs.</p></div><strong>Free initial consultation</strong></article>
-                        <article class="price-service"><div><h3>New workstation setup</h3><p>Setup and configuration of a new workstation.</p></div><strong>R350 – R650</strong></article>
-                        <article class="price-service"><div><h3>Office computer setup</h3><p>Basic setup of office computers.</p></div><strong>R300 – R600</strong></article>
-                        <article class="price-service"><div><h3>Basic network setup</h3><p>Basic network setup for a small business.</p></div><strong>R500 – R1,200</strong></article>
-                        <article class="price-service"><div><h3>Printer and shared-device setup</h3><p>Setup of shared printers and devices.</p></div><strong>R350 – R700</strong></article>
-                        <article class="price-service"><div><h3>Business email configuration</h3><p>Configuration assistance for business email.</p></div><strong>R250 – R500</strong></article>
-                        <article class="price-service"><div><h3>Ongoing IT support</h3><p>Recurring support arrangements for businesses.</p></div><strong>Custom monthly quotation</strong></article>
-                        <article class="price-service"><div><h3>Business digital transformation</h3><p>Project-based assessment and digital improvement.</p></div><strong>Custom quotation</strong></article>
-                    </div>
-                </section>
-
-                <div id="price-empty" hidden>
-                    <h3>No matching services found.</h3>
-                    <p>Try another search or choose a different category.</p>
-                </div>
-
-            </div>
-
-            <section class="price-policy">
-                <span class="price-eyebrow">OUR COMMITMENT</span>
-                <h2>Clear pricing. No unpleasant surprises.</h2>
-                <div class="price-policy-grid">
-                    <div><strong>01 / Inspect</strong><p>We understand the requirements before recommending work.</p></div>
-                    <div><strong>02 / Quote</strong><p>You receive a personalised quotation before chargeable work begins.</p></div>
-                    <div><strong>03 / Approve</strong><p>We only proceed once you approve the proposed work.</p></div>
-                    <div><strong>04 / Deliver</strong><p>Additional costs and third-party fees are disclosed separately.</p></div>
-                </div>
-            </section>
-
-            <section class="price-final-cta">
-                <span class="price-eyebrow">READY TO GET STARTED?</span>
-                <h2>Let's find the right solution.</h2>
-                <p>Tell us what you need. We'll help you understand the options and provide a personalised quotation.</p>
-                <a href="contact.html" class="price-quote-button">Request a quotation →</a>
-            </section>
-
-        </main>
+    <div class="catalogue-notice">
+        <strong>Good to know:</strong> Initial IT inspection is free. Listed prices are standard guide prices in South African rand (ZAR). Your final quotation is confirmed before any chargeable work begins.
     </div>
 
-    <footer class="price-app-footer">
-        <span>PATKOOL DIGITAL · A LawLessGanG LLC company</span>
-        <span>Johannesburg, South Africa · ZAR</span>
-        <span>patkooldigital@gmail.com</span>
-    </footer>
+    <section class="catalogue-toolbar">
+        <div>
+            <span class="catalogue-eyebrow">PRICE DATABASE</span>
+            <h2>Browse services</h2>
+        </div>
+        <label class="catalogue-search">
+            <span>⌕</span>
+            <input id="service-search" type="search" placeholder="Search for a service..." aria-label="Search services">
+        </label>
+    </section>
+
+    <div class="catalogue-filters">
+        <button class="catalogue-filter active" data-filter="all">All services</button>
+        <button class="catalogue-filter" data-filter="computer">Computer & IT</button>
+        <button class="catalogue-filter" data-filter="productivity">Digital Productivity</button>
+        <button class="catalogue-filter" data-filter="design">Graphic Design</button>
+        <button class="catalogue-filter" data-filter="web">Web Development</button>
+    </div>
+
+    <div class="catalogue-results">
+        <span id="service-count">Showing 36 services</span>
+        <span>ALL PRICES IN ZAR (R)</span>
+    </div>
+
+    <div id="service-catalogue">
+
+        <section class="catalogue-category" data-category="computer">
+            <div class="catalogue-category-heading">
+                <span class="catalogue-category-icon">▣</span>
+                <div>
+                    <h2>Computer & IT Support</h2>
+                    <p>Computer maintenance, Windows, devices and connectivity.</p>
+                </div>
+                <small>11 SERVICES</small>
+            </div>
+            <table class="catalogue-table">
+                <thead><tr><th>Service</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>Initial IT inspection</td><td>FREE</td></tr>
+                    <tr><td>Windows installation / reinstallation</td><td>R450 – R750</td></tr>
+                    <tr><td>Windows updates and optimisation</td><td>R350 – R650</td></tr>
+                    <tr><td>Software installation</td><td>R150 – R350</td></tr>
+                    <tr><td>Driver installation and troubleshooting</td><td>R200 – R450</td></tr>
+                    <tr><td>PC performance troubleshooting</td><td>R300 – R600</td></tr>
+                    <tr><td>Virus / malware assessment and cleanup</td><td>R350 – R750</td></tr>
+                    <tr><td>Printer installation and configuration</td><td>R250 – R450</td></tr>
+                    <tr><td>Wi-Fi and network troubleshooting</td><td>R300 – R600</td></tr>
+                    <tr><td>Data backup assistance</td><td>R250 – R500</td></tr>
+                    <tr><td>Remote IT support</td><td>R250 – R350 / hour</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="catalogue-category" data-category="productivity">
+            <div class="catalogue-category-heading">
+                <span class="catalogue-category-icon">▤</span>
+                <div>
+                    <h2>Digital Productivity</h2>
+                    <p>CVs, office documents and digital administration.</p>
+                </div>
+                <small>9 SERVICES</small>
+            </div>
+            <table class="catalogue-table">
+                <thead><tr><th>Service</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>CV formatting</td><td>R150 – R300</td></tr>
+                    <tr><td>Professional CV redesign</td><td>R250 – R450</td></tr>
+                    <tr><td>Cover letter</td><td>R100 – R200</td></tr>
+                    <tr><td>Word document formatting</td><td>R100 – R350</td></tr>
+                    <tr><td>Excel spreadsheet setup</td><td>R200 – R500</td></tr>
+                    <tr><td>PowerPoint presentation</td><td>R250 – R700</td></tr>
+                    <tr><td>PDF editing and formatting</td><td>R100 – R350</td></tr>
+                    <tr><td>Business document templates</td><td>R250 – R600</td></tr>
+                    <tr><td>General digital administration</td><td>R150 – R250 / hour</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="catalogue-category" data-category="design">
+            <div class="catalogue-category-heading">
+                <span class="catalogue-category-icon">✧</span>
+                <div>
+                    <h2>Graphic Design & Branding</h2>
+                    <p>Professional visual materials and brand identity.</p>
+                </div>
+                <small>5 SERVICES</small>
+            </div>
+            <table class="catalogue-table">
+                <thead><tr><th>Service</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>Logo design</td><td>R500 – R1,200</td></tr>
+                    <tr><td>Logo redesign</td><td>R350 – R850</td></tr>
+                    <tr><td>Business card design</td><td>R200 – R400</td></tr>
+                    <tr><td>Digital flyer</td><td>R250 – R450</td></tr>
+                    <tr><td>Print-ready flyer</td><td>R350 – R650</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="catalogue-category" data-category="web">
+            <div class="catalogue-category-heading">
+                <span class="catalogue-category-icon">◎</span>
+                <div>
+                    <h2>Web Design & Development</h2>
+                    <p>Business websites, online presence and website features.</p>
+                </div>
+                <small>11 SERVICES</small>
+            </div>
+            <table class="catalogue-table">
+                <thead><tr><th>Service</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td>Single-page landing website</td><td>R1,500 – R3,000</td></tr>
+                    <tr><td>Basic business website (3–5 pages)</td><td>R4,000 – R7,500</td></tr>
+                    <tr><td>Professional business website (5–8 pages)</td><td>R7,000 – R12,000</td></tr>
+                    <tr><td>Portfolio website</td><td>R3,000 – R6,000</td></tr>
+                    <tr><td>Website redesign</td><td>R1,500 – R5,000</td></tr>
+                    <tr><td>Website maintenance</td><td>R350 – R750 / month</td></tr>
+                    <tr><td>Additional website page</td><td>R400 – R800</td></tr>
+                    <tr><td>Contact form integration</td><td>R350 – R700</td></tr>
+                    <tr><td>WhatsApp integration</td><td>R200 – R400</td></tr>
+                    <tr><td>Basic SEO setup</td><td>R500 – R1,000</td></tr>
+                    <tr><td>E-commerce website</td><td>From R8,000</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <div id="service-empty" class="catalogue-empty" hidden>
+        No matching services found. Try another search.
+    </div>
+
+    <section class="catalogue-policy">
+        <span class="catalogue-eyebrow">OUR SERVICE PROCESS</span>
+        <h2>Clear pricing. No unpleasant surprises.</h2>
+        <p>We believe you should understand the work and the cost before committing.</p>
+        <div class="catalogue-steps">
+            <div class="catalogue-step"><strong>01 / INSPECT</strong><span>We assess your requirements and understand the issue.</span></div>
+            <div class="catalogue-step"><strong>02 / QUOTE</strong><span>We provide a clear quotation for the requested work.</span></div>
+            <div class="catalogue-step"><strong>03 / APPROVE</strong><span>Work begins only after you approve the quotation.</span></div>
+            <div class="catalogue-step"><strong>04 / DELIVER</strong><span>We complete the agreed work and keep you updated.</span></div>
+        </div>
+    </section>
+
+    <section class="catalogue-cta">
+        <span class="catalogue-eyebrow">READY TO GET STARTED?</span>
+        <h2>Let's get your project moving.</h2>
+        <p>Tell us what you need. We'll help you find the right solution.</p>
+        <a class="catalogue-button" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Request a quotation →</a>
+    </section>
+
+</main>
+
+<footer class="catalogue-footer">
+    <strong>PATKOOL DIGITAL</strong>
+    <span>A LawLessGanG LLC company</span>
+    <span>Johannesburg, South Africa · ZAR</span>
+    <span>patkooldigital@gmail.com</span>
+</footer>
+
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    const search = document.getElementById("price-search");
-    const filters = document.querySelectorAll(".price-filter");
-    const sections = document.querySelectorAll(".price-category");
-    const resultCount = document.getElementById("price-result-count");
-    const empty = document.getElementById("price-empty");
+    const search = document.getElementById("service-search");
+    const filters = document.querySelectorAll(".catalogue-filter");
+    const categories = document.querySelectorAll(".catalogue-category");
+    const count = document.getElementById("service-count");
+    const empty = document.getElementById("service-empty");
 
-    let selectedCategory = "all";
+    let selected = "all";
 
     function updateCatalogue() {
         const query = search.value.trim().toLowerCase();
-        let visibleCount = 0;
+        let visible = 0;
 
-        sections.forEach(section => {
-            const categoryMatch =
-                selectedCategory === "all" ||
-                section.dataset.section === selectedCategory;
+        categories.forEach(category => {
+            const categoryMatches =
+                selected === "all" || category.dataset.category === selected;
 
-            let sectionCount = 0;
+            let sectionVisible = 0;
 
-            section.querySelectorAll(".price-service").forEach(service => {
-                const matchesSearch = service.textContent.toLowerCase().includes(query);
-                const visible = categoryMatch && matchesSearch;
+            category.querySelectorAll("tbody tr").forEach(row => {
+                const matches = row.textContent.toLowerCase().includes(query);
+                const show = categoryMatches && matches;
 
-                service.hidden = !visible;
+                row.hidden = !show;
 
-                if (visible) {
-                    sectionCount++;
-                    visibleCount++;
+                if (show) {
+                    sectionVisible++;
+                    visible++;
                 }
             });
 
-            section.hidden = sectionCount === 0;
+            category.hidden = sectionVisible === 0;
         });
 
-        resultCount.textContent =
-            `Showing ${visibleCount} service${visibleCount === 1 ? "" : "s"}`;
-
-        empty.hidden = visibleCount !== 0;
+        count.textContent = `Showing ${visible} service${visible === 1 ? "" : "s"}`;
+        empty.hidden = visible !== 0;
     }
 
     filters.forEach(button => {
         button.addEventListener("click", () => {
             filters.forEach(item => item.classList.remove("active"));
             button.classList.add("active");
-            selectedCategory = button.dataset.category;
+            selected = button.dataset.filter;
             updateCatalogue();
         });
     });
@@ -390,6 +356,5 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCatalogue();
 });
 </script>
-
 </body>
 </html>
