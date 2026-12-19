@@ -1,879 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#061326">
-  <meta name="description" content="PATKOOL DIGITAL — IT support, digital productivity, creative design, web development and automation.">
-  <title>PATKOOL DIGITAL | Digital Workstation</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061326">
+    <meta name="description" content="PATKOOL DIGITAL provides IT support, web development, graphic design, digital productivity and automation solutions.">
+    <title>PATKOOL DIGITAL | Digital Workstation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body class="desktop-mode">
 
-  <!-- COMPUTER STARTUP -->
-  <div class="startup-screen" id="startup-screen">
+<!-- STARTUP -->
+<div class="startup-screen" id="startup-screen">
     <div class="startup-content">
-      <div class="startup-logo">
-        <span class="logo-symbol">P</span>
-        <span class="logo-name">PATKOOL DIGITAL</span>
-      </div>
-      <p class="startup-company">A LAWWLESSGANG LLC BRAND</p>
-      <div class="startup-loader">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <p id="startup-status">Powering up your workstation...</p>
-      <div class="startup-welcome">
-        <h2 id="welcome-heading">Welcome!</h2>
-        <p id="welcome-message">Your digital workspace is getting ready.</p>
-      </div>
+        <div class="startup-logo">
+            <span class="logo-symbol">P</span>
+            <span class="logo-name">PATKOOL DIGITAL</span>
+        </div>
+        <p>A LawLessGanG LLC brand</p>
+        <div class="startup-loader">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <p id="startup-status">Starting PATKOOL DIGITAL...</p>
+        <div class="startup-welcome">
+            <h2 id="welcome-heading">Welcome!</h2>
+            <p id="welcome-message">Your digital workspace is preparing.</p>
+        </div>
     </div>
     <p class="startup-footer">INNOVATE • SUPPORT • EMPOWER</p>
-  </div>
+</div>
 
-  <!-- DESKTOP OPERATING ENVIRONMENT -->
-  <main id="website" class="computer-desktop">
+<!-- MAIN COMPUTER -->
+<main id="website" class="computer-desktop">
 
-    <!-- TOP SYSTEM BAR -->
+    <!-- TOP BAR -->
     <header class="desktop-topbar">
-      <a href="index.html" class="desktop-brand" aria-label="PATKOOL DIGITAL home">
-        <span class="desktop-brand-symbol">P</span>
-        <span>
-          <strong>PATKOOL</strong>
-          <small>DIGITAL</small>
-        </span>
-      </a>
+        <a href="index.html" class="desktop-brand">
+            <span class="desktop-brand-symbol">P</span>
+            <span>
+                <strong>PATKOOL</strong>
+                <small>DIGITAL</small>
+            </span>
+        </a>
 
-      <div class="desktop-system-label">
-        <span class="status-dot"></span>
-        PATKOOL DIGITAL WORKSTATION
-      </div>
+        <div class="desktop-system-label">
+            <span class="status-dot"></span>
+            PATKOOL DIGITAL WORKSTATION
+        </div>
 
-      <div class="desktop-top-actions">
-        <span class="system-status">SYSTEM ONLINE</span>
-        <button id="top-start-button" aria-label="Open Start menu">⊞</button>
-      </div>
+        <div class="desktop-top-actions">
+            <span class="system-status">SYSTEM ONLINE</span>
+            <button id="top-start-button" data-start-toggle aria-label="Open Start menu">⊞</button>
+        </div>
     </header>
 
-    <!-- DESKTOP WORKSPACE -->
-    <section class="desktop-workspace" aria-label="Desktop workspace">
+    <!-- PERMANENT SIDEBAR + DESKTOP -->
+    <div class="desktop-shell">
 
-      <div class="desktop-welcome-text">
-        <span class="eyebrow">YOUR DIGITAL SPACE</span>
-        <h1>Welcome to <span>PATKOOL DIGITAL.</span></h1>
-        <p>Your technology. Your ideas. Your next move.</p>
-      </div>
-
-      <!-- DESKTOP APPLICATION ICONS -->
-      <div class="desktop-icons">
-        <button class="desktop-icon" data-open-window="services-window">
-          <span class="desktop-icon-image">⚙</span>
-          <span>Services Manager</span>
-        </button>
-
-        <button class="desktop-icon" data-open-window="pricing-window">
-          <span class="desktop-icon-image">▤</span>
-          <span>Pricing Centre</span>
-        </button>
-
-        <button class="desktop-icon" data-open-window="portfolio-window">
-          <span class="desktop-icon-image">▣</span>
-          <span>Portfolio</span>
-        </button>
-
-        <button class="desktop-icon" data-open-window="about-window">
-          <span class="desktop-icon-image">◉</span>
-          <span>About Us</span>
-        </button>
-
-        <button class="desktop-icon" data-open-window="knowledge-window">
-          <span class="desktop-icon-image">▧</span>
-          <span>Knowledge Hub</span>
-        </button>
-
-        <button class="desktop-icon" data-open-window="contact-window">
-          <span class="desktop-icon-image">✉</span>
-          <span>Contact Centre</span>
-        </button>
-
-        <a class="desktop-icon" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
-          <span class="desktop-icon-image">☏</span>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- DESKTOP HERO -->
-      <section class="desktop-feature">
-        <div class="desktop-feature-content">
-          <span class="eyebrow">INNOVATE • SUPPORT • EMPOWER</span>
-          <h2>Your digital partner for a smarter tomorrow.</h2>
-          <p>
-            From technical support and computer solutions to creative design,
-            websites and automation. Let's make technology work for you.
-          </p>
-          <div class="desktop-feature-actions">
-            <button class="primary-button" data-open-window="services-window">
-              Explore Services →
-            </button>
-            <a class="secondary-button" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
-              Talk to Us
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================
-           APPLICATION 01: SERVICES MANAGER
-      ================================================== -->
-      <section class="desktop-window app-window" id="services-window" data-app-window="services" hidden>
-        <div class="window-titlebar">
-          <span>⚙ &nbsp; PATKOOL Services Manager</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
-
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-
-            <aside class="app-sidebar">
-              <div class="app-brand">
-                <strong>PATKOOL DIGITAL</strong>
-                <small>SERVICE MANAGEMENT</small>
-              </div>
-
-              <div class="app-nav-label">WORKSPACE</div>
-              <button class="app-nav active" data-app-tab="service-overview">▦ &nbsp; Overview</button>
-              <button class="app-nav" data-app-tab="service-it">⚙ &nbsp; IT Support</button>
-              <button class="app-nav" data-app-tab="service-productivity">▤ &nbsp; Productivity</button>
-              <button class="app-nav" data-app-tab="service-design">✦ &nbsp; Design & Branding</button>
-              <button class="app-nav" data-app-tab="service-web">⌘ &nbsp; Web Development</button>
-              <button class="app-nav" data-app-tab="service-automation">⌨ &nbsp; Automation</button>
-              <button class="app-nav" data-app-tab="service-business">▣ &nbsp; Business IT</button>
-              <button class="app-nav" data-app-tab="service-process">☷ &nbsp; Service Process</button>
-
-              <div class="app-sidebar-bottom">
-                <span class="status-dot"></span>
-                SERVICE DESK ONLINE
-                <small>Remote & selected on-site support</small>
-              </div>
-            </aside>
-
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Services / <strong>Workspace</strong></div>
-                <div class="app-toolbar-actions">
-                  <span class="app-live">● AVAILABLE</span>
+        <aside class="desktop-sidebar">
+            <div class="sidebar-heading">
+                <span class="sidebar-logo">P</span>
+                <div>
+                    <strong>PATKOOL DIGITAL</strong>
+                    <small>MAIN NAVIGATION</small>
                 </div>
-              </div>
-
-              <div class="app-body">
-
-                <section class="app-tab-panel active" data-app-panel="service-overview">
-                  <div class="app-heading">
-                    <span class="eyebrow">SERVICE DIRECTORY / 01</span>
-                    <h2>What can we help you with?</h2>
-                    <p>Explore our digital services. Select a department from the navigation panel to see what it offers.</p>
-                  </div>
-
-                  <div class="app-stat-grid">
-                    <div class="app-stat"><strong>06</strong><span>Service departments</span></div>
-                    <div class="app-stat"><strong>GTA</strong><span>Gauteng coverage</span></div>
-                    <div class="app-stat"><strong>01:01</strong><span>Personalised assistance</span></div>
-                  </div>
-
-                  <div class="app-card-grid">
-                    <article class="app-card">
-                      <span class="app-card-icon">⚙</span>
-                      <h3>Computer & IT Support</h3>
-                      <p>Windows, troubleshooting, software, printers and connectivity.</p>
-                      <button class="app-card-link" data-app-tab="service-it">Explore department →</button>
-                    </article>
-                    <article class="app-card">
-                      <span class="app-card-icon">▤</span>
-                      <h3>Digital Productivity</h3>
-                      <p>CVs, cover letters, Office documents and digital administration.</p>
-                      <button class="app-card-link" data-app-tab="service-productivity">Explore department →</button>
-                    </article>
-                    <article class="app-card">
-                      <span class="app-card-icon">✦</span>
-                      <h3>Graphic Design</h3>
-                      <p>Logos, business materials, flyers and brand identity.</p>
-                      <button class="app-card-link" data-app-tab="service-design">Explore department →</button>
-                    </article>
-                    <article class="app-card">
-                      <span class="app-card-icon">⌘</span>
-                      <h3>Web Development</h3>
-                      <p>Business websites, landing pages and responsive experiences.</p>
-                      <button class="app-card-link" data-app-tab="service-web">Explore department →</button>
-                    </article>
-                    <article class="app-card">
-                      <span class="app-card-icon">⌨</span>
-                      <h3>Python & Automation</h3>
-                      <p>File organisation, scripts and productivity workflows.</p>
-                      <button class="app-card-link" data-app-tab="service-automation">Explore department →</button>
-                    </article>
-                    <article class="app-card">
-                      <span class="app-card-icon">▣</span>
-                      <h3>Business IT</h3>
-                      <p>Workstation setup, business email and basic IT assistance.</p>
-                      <button class="app-card-link" data-app-tab="service-business">Explore department →</button>
-                    </article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-it">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 01</span>
-                    <h2>Computer & IT Support</h2>
-                    <p>Practical technical support for computers, software and everyday technology problems.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Windows Installation</h3><p>Windows installation, reinstallation, setup and configuration.</p></article>
-                    <article class="app-detail-card"><h3>System Maintenance</h3><p>Windows updates, optimisation and common performance troubleshooting.</p></article>
-                    <article class="app-detail-card"><h3>Software & Drivers</h3><p>Software installation, driver setup and configuration assistance.</p></article>
-                    <article class="app-detail-card"><h3>Hardware Assistance</h3><p>Basic PC hardware checks and device troubleshooting.</p></article>
-                    <article class="app-detail-card"><h3>Printers & Peripherals</h3><p>Printer installation, configuration and peripheral support.</p></article>
-                    <article class="app-detail-card"><h3>Networking</h3><p>Basic Wi-Fi, LAN and shared-device connectivity assistance.</p></article>
-                  </div>
-                  <div class="app-notice"><strong>Our approach:</strong> Initial device inspection is free. A quote is provided before chargeable work begins.</div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-productivity">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 02</span>
-                    <h2>Digital Productivity</h2>
-                    <p>Professional documents and practical digital administration.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>CV Design & Formatting</h3><p>CV creation, formatting, editing and professional presentation.</p></article>
-                    <article class="app-detail-card"><h3>Cover Letters</h3><p>Application letters tailored to roles and opportunities.</p></article>
-                    <article class="app-detail-card"><h3>Microsoft Office</h3><p>Word, Excel and PowerPoint document assistance.</p></article>
-                    <article class="app-detail-card"><h3>PDF Services</h3><p>PDF editing, conversion and document preparation.</p></article>
-                    <article class="app-detail-card"><h3>Business Documents</h3><p>Business profiles, templates, forms and professional documents.</p></article>
-                    <article class="app-detail-card"><h3>Digital Administration</h3><p>Online administrative assistance and document organisation.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-design">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 03</span>
-                    <h2>Graphic Design & Branding</h2>
-                    <p>Visual identity and creative materials that help your business communicate clearly.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Logo Design</h3><p>New logo concepts and existing logo redesign.</p></article>
-                    <article class="app-detail-card"><h3>Business Stationery</h3><p>Business cards, letterheads and branded documents.</p></article>
-                    <article class="app-detail-card"><h3>Marketing Materials</h3><p>Flyers, posters and promotional graphics.</p></article>
-                    <article class="app-detail-card"><h3>Social Media Graphics</h3><p>Visual content for digital platforms.</p></article>
-                    <article class="app-detail-card"><h3>Company Profiles</h3><p>Professional company profile design and formatting.</p></article>
-                    <article class="app-detail-card"><h3>Brand Identity</h3><p>Consistent visual identity and brand presentation.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-web">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 04</span>
-                    <h2>Web Design & Development</h2>
-                    <p>Modern, responsive websites designed around your business needs.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Business Websites</h3><p>Professional websites for small businesses and services.</p></article>
-                    <article class="app-detail-card"><h3>Landing Pages</h3><p>Focused pages for products, services and campaigns.</p></article>
-                    <article class="app-detail-card"><h3>Portfolio Websites</h3><p>Online portfolios to showcase work and capabilities.</p></article>
-                    <article class="app-detail-card"><h3>Responsive Design</h3><p>Layouts adapted for desktop, tablet and mobile screens.</p></article>
-                    <article class="app-detail-card"><h3>Website Maintenance</h3><p>Website updates and agreed maintenance assistance.</p></article>
-                    <article class="app-detail-card"><h3>Website Integrations</h3><p>Contact links, WhatsApp integration and basic SEO setup.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-automation">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 05</span>
-                    <h2>Python & Automation</h2>
-                    <p>Simple software tools and automation to reduce repetitive digital work.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Python Scripts</h3><p>Small scripts for specific productivity tasks.</p></article>
-                    <article class="app-detail-card"><h3>File Organisation</h3><p>Automated folder and file organisation workflows.</p></article>
-                    <article class="app-detail-card"><h3>Excel & CSV Automation</h3><p>Basic spreadsheet and data-processing workflows.</p></article>
-                    <article class="app-detail-card"><h3>Data Cleaning</h3><p>Organising and preparing structured data.</p></article>
-                    <article class="app-detail-card"><h3>Productivity Tools</h3><p>Small utilities designed around everyday tasks.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-business">
-                  <div class="app-heading">
-                    <span class="eyebrow">DEPARTMENT / 06</span>
-                    <h2>Business IT Assistance</h2>
-                    <p>Practical technology assistance for small businesses and work environments.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Workstation Setup</h3><p>Basic computer and workstation preparation.</p></article>
-                    <article class="app-detail-card"><h3>Business Email</h3><p>Email configuration and setup assistance.</p></article>
-                    <article class="app-detail-card"><h3>Shared Devices</h3><p>Basic setup and connectivity for shared devices.</p></article>
-                    <article class="app-detail-card"><h3>IT Guidance</h3><p>Practical guidance for everyday business technology.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="service-process">
-                  <div class="app-heading">
-                    <span class="eyebrow">CUSTOMER WORKFLOW</span>
-                    <h2>How we work</h2>
-                    <p>A clear process designed around communication, transparency and customer approval.</p>
-                  </div>
-                  <div class="app-timeline">
-                    <article><span>01</span><div><h3>Initial enquiry</h3><p>Tell us what you need and provide the relevant details.</p></div></article>
-                    <article><span>02</span><div><h3>Assessment</h3><p>We assess the request. Initial device inspection is free.</p></div></article>
-                    <article><span>03</span><div><h3>Quotation & approval</h3><p>You receive a quote. Work starts only after your approval.</p></div></article>
-                    <article><span>04</span><div><h3>Work & updates</h3><p>We communicate progress and discuss any new requirements.</p></div></article>
-                    <article><span>05</span><div><h3>Completion & handover</h3><p>We agree on the handover or delivery arrangement.</p></div></article>
-                  </div>
-                  <a class="app-action" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Discuss a service ↗</a>
-                </section>
-
-              </div>
-
-              <div class="app-statusbar">
-                <span>Services Manager · 6 departments</span>
-                <span>● Service desk available</span>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- =================================================
-           APPLICATION 02: PRICING CENTRE
-      ================================================== -->
-      <section class="desktop-window app-window" id="pricing-window" data-app-window="pricing" hidden>
-        <div class="window-titlebar">
-          <span>▤ &nbsp; PATKOOL Pricing Centre</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
+            <p class="sidebar-section-label">WORKSPACE</p>
 
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div class="app-brand"><strong>PATKOOL DIGITAL</strong><small>PRICING CENTRE</small></div>
-              <div class="app-nav-label">PRICE DESK</div>
-              <button class="app-nav active" data-app-tab="pricing-overview">▦ &nbsp; Overview</button>
-              <button class="app-nav" data-app-tab="pricing-intro">✦ &nbsp; Launch Offers</button>
-              <button class="app-nav" data-app-tab="pricing-policy">☷ &nbsp; Pricing Policy</button>
-              <button class="app-nav" data-app-tab="pricing-catalogue">▤ &nbsp; Full Catalogue</button>
-              <div class="app-sidebar-bottom">PRICING DESK<br><small>Transparent quotations</small></div>
-            </aside>
+            <button class="sidebar-link active" data-open-window="services-window">
+                <span>⚙</span> Services
+            </button>
+            <button class="sidebar-link" data-open-window="pricing-window">
+                <span>▤</span> Pricing
+            </button>
+            <button class="sidebar-link" data-open-window="portfolio-window">
+                <span>▣</span> Portfolio
+            </button>
+            <button class="sidebar-link" data-open-window="about-window">
+                <span>◉</span> About Us
+            </button>
+            <button class="sidebar-link" data-open-window="knowledge-window">
+                <span>▧</span> Knowledge Hub
+            </button>
+            <button class="sidebar-link" data-open-window="contact-window">
+                <span>✉</span> Contact
+            </button>
 
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Pricing / <strong>Price Desk</strong></div>
-                <span class="app-live">● PRICE INFORMATION</span>
-              </div>
+            <div class="sidebar-divider"></div>
 
-              <div class="app-body">
-                <section class="app-tab-panel active" data-app-panel="pricing-overview">
-                  <div class="app-heading">
-                    <span class="eyebrow">PRICING MANAGEMENT</span>
-                    <h2>Clear pricing. No surprises.</h2>
-                    <p>Explore introductory offers, our quotation policy and the complete service catalogue.</p>
-                  </div>
-                  <div class="app-card-grid">
-                    <article class="app-card"><span class="app-card-icon">✦</span><h3>Launch Offers</h3><p>Introductory pricing for eligible services during the launch campaign.</p><button class="app-card-link" data-app-tab="pricing-intro">View offers →</button></article>
-                    <article class="app-card"><span class="app-card-icon">☷</span><h3>Pricing Policy</h3><p>Understand assessments, quotations and customer approval.</p><button class="app-card-link" data-app-tab="pricing-policy">Read policy →</button></article>
-                    <article class="app-card"><span class="app-card-icon">▤</span><h3>Full Catalogue</h3><p>Browse the complete service price list.</p><button class="app-card-link" data-app-tab="pricing-catalogue">Open catalogue →</button></article>
-                  </div>
-                </section>
+            <p class="sidebar-section-label">QUICK ACCESS</p>
+            <a class="sidebar-link" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
+                <span>☏</span> WhatsApp
+            </a>
+            <a class="sidebar-link" href="mailto:patkooldigital@gmail.com">
+                <span>✉</span> Email Us
+            </a>
 
-                <section class="app-tab-panel" data-app-panel="pricing-intro">
-                  <div class="app-heading">
-                    <span class="eyebrow">INTRODUCTORY CAMPAIGN</span>
-                    <h2>Launch offers</h2>
-                    <p>Introductory rates for the first 30 new customers during the January launch campaign.</p>
-                  </div>
-                  <div class="app-offer-grid">
-                    <article class="app-offer-card">
-                      <span>DOCUMENT SERVICES</span>
-                      <h3>CV Services</h3>
-                      <strong>R50 – R100</strong>
-                      <p>Depending on the service requirements.</p>
-                    </article>
-                    <article class="app-offer-card">
-                      <span>COMPUTER SUPPORT</span>
-                      <h3>Windows Installation</h3>
-                      <strong>R250 – R350</strong>
-                      <p>Depending on the installation requirements.</p>
-                    </article>
-                  </div>
-                  <div class="app-notice">Introductory rates apply to eligible services booked during the campaign, subject to confirmation. Standard rates apply from February.</div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="pricing-policy">
-                  <div class="app-heading">
-                    <span class="eyebrow">CUSTOMER TRANSPARENCY</span>
-                    <h2>Our pricing policy</h2>
-                    <p>We explain the work and costs before proceeding.</p>
-                  </div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>01 · Initial inspection</strong><span>Initial device inspection is free.</span></article>
-                    <article class="app-list-item"><strong>02 · Written quotation</strong><span>A personalised quote is provided after the requirements or device have been assessed.</span></article>
-                    <article class="app-list-item"><strong>03 · Customer approval</strong><span>Chargeable work begins only after the customer approves the quote.</span></article>
-                    <article class="app-list-item"><strong>04 · Additional costs</strong><span>Parts, licences, courier charges and third-party costs are disclosed separately where applicable.</span></article>
-                    <article class="app-list-item"><strong>05 · No unapproved work</strong><span>Additional work requires customer approval before proceeding.</span></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="pricing-catalogue">
-                  <div class="app-heading">
-                    <span class="eyebrow">COMPLETE SERVICE PRICE LIST</span>
-                    <h2>Full pricing catalogue</h2>
-                    <p>Open the dedicated pricing application page to view the complete service-by-service catalogue.</p>
-                  </div>
-                  <div class="app-feature-panel">
-                    <span class="app-feature-icon">▤</span>
-                    <h3>Service Pricing Database</h3>
-                    <p>Browse the complete catalogue with the service descriptions and listed prices.</p>
-                    <a class="app-action" href="pricing.html">Open full catalogue ↗</a>
-                  </div>
-                </section>
-              </div>
-
-              <div class="app-statusbar"><span>Pricing Centre · South African Rand</span><span>Transparent quotations</span></div>
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span> SYSTEM ONLINE
+                <small>A LawLessGanG LLC brand</small>
             </div>
-          </div>
-        </div>
-      </section>
+        </aside>
 
-      <!-- =================================================
-           APPLICATION 03: PORTFOLIO
-      ================================================== -->
-      <section class="desktop-window app-window" id="portfolio-window" data-app-window="portfolio" hidden>
-        <div class="window-titlebar">
-          <span>▣ &nbsp; PATKOOL Portfolio Explorer</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
+        <!-- DESKTOP WALLPAPER -->
+        <section class="desktop-workspace" aria-label="PATKOOL desktop">
 
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div class="app-brand"><strong>PATKOOL DIGITAL</strong><small>PROJECT EXPLORER</small></div>
-              <div class="app-nav-label">PROJECT LIBRARY</div>
-              <button class="app-nav active" data-app-tab="portfolio-overview">▦ &nbsp; Overview</button>
-              <button class="app-nav" data-app-tab="portfolio-web">⌘ &nbsp; Web Projects</button>
-              <button class="app-nav" data-app-tab="portfolio-python">⌨ &nbsp; Python Projects</button>
-              <button class="app-nav" data-app-tab="portfolio-design">✦ &nbsp; Design Work</button>
-              <button class="app-nav" data-app-tab="portfolio-it">⚙ &nbsp; IT Demonstrations</button>
-              <div class="app-sidebar-bottom">PROJECT LIBRARY<br><small>Project status disclosed</small></div>
-            </aside>
-
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Portfolio / <strong>Project Explorer</strong></div>
-                <span class="app-live">● PROJECT LIBRARY</span>
-              </div>
-
-              <div class="app-body">
-                <section class="app-tab-panel active" data-app-panel="portfolio-overview">
-                  <div class="app-heading">
-                    <span class="eyebrow">PROJECT LIBRARY</span>
-                    <h2>Ideas becoming real work.</h2>
-                    <p>Explore demonstrations, concepts and projects in development. Project status is clearly identified.</p>
-                  </div>
-                  <input class="app-search" type="search" data-project-search placeholder="Search the project library..." aria-label="Search portfolio projects">
-                  <div class="app-card-grid" data-project-list>
-                    <article class="app-card" data-project-item><span class="app-card-icon">⌘</span><h3>PATKOOL DIGITAL Workstation</h3><p>Windows-inspired digital business workstation.</p><small>IN DEVELOPMENT</small></article>
-                    <article class="app-card" data-project-item><span class="app-card-icon">⌨</span><h3>Python File Organizer</h3><p>A Python utility for organising files and folders.</p><small>PROJECT DEMONSTRATION</small></article>
-                    <article class="app-card" data-project-item><span class="app-card-icon">✦</span><h3>Brand Identity Concepts</h3><p>Branding and visual design exploration.</p><small>DESIGN WORK</small></article>
-                    <article class="app-card" data-project-item><span class="app-card-icon">⚙</span><h3>IT Support Demonstrations</h3><p>Practical examples of computer setup and troubleshooting.</p><small>TECHNICAL DEMONSTRATIONS</small></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="portfolio-web">
-                  <div class="app-heading"><span class="eyebrow">WEB DEVELOPMENT</span><h2>Web projects</h2><p>Digital experiences, business websites and responsive interfaces.</p></div>
-                  <div class="app-project-preview">
-                    <div class="app-project-preview-top"><span>● ● ●</span><span>patkool-digital / workstation</span></div>
-                    <div class="app-project-preview-body"><span class="eyebrow">FEATURED PROJECT</span><h3>PATKOOL DIGITAL</h3><p>A digital workstation concept bringing business services into an interactive desktop environment.</p><span class="app-project-status">IN DEVELOPMENT</span></div>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="portfolio-python">
-                  <div class="app-heading"><span class="eyebrow">AUTOMATION LAB</span><h2>Python projects</h2><p>Small tools built to solve practical everyday problems.</p></div>
-                  <div class="app-detail-card"><h3>Python File Organizer</h3><p>A Python project focused on organising files and folders automatically. Designed as a practical demonstration of scripting and workflow automation.</p><span class="app-project-status">PROJECT DEMONSTRATION</span></div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="portfolio-design">
-                  <div class="app-heading"><span class="eyebrow">CREATIVE STUDIO</span><h2>Design work</h2><p>Visual communication, branding and digital graphics.</p></div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Brand identity</h3><p>Visual identity concepts and brand presentation.</p></article>
-                    <article class="app-detail-card"><h3>Business materials</h3><p>Business stationery and promotional design.</p></article>
-                    <article class="app-detail-card"><h3>Digital graphics</h3><p>Social media and digital communication graphics.</p></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="portfolio-it">
-                  <div class="app-heading"><span class="eyebrow">TECHNICAL WORK</span><h2>IT demonstrations</h2><p>Practical technical support capabilities and demonstrations.</p></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Windows setup</strong><span>Operating system installation and configuration demonstrations.</span></article>
-                    <article class="app-list-item"><strong>System troubleshooting</strong><span>Common Windows and software troubleshooting scenarios.</span></article>
-                    <article class="app-list-item"><strong>Networking basics</strong><span>Basic LAN, Wi-Fi and shared-device configuration.</span></article>
-                  </div>
-                </section>
-              </div>
-
-              <div class="app-statusbar"><span>Portfolio Explorer · Project library</span><span>Work status clearly identified</span></div>
+            <div class="desktop-welcome-text">
+                <span class="eyebrow">YOUR DIGITAL SPACE</span>
+                <h1>Welcome to <span>PATKOOL DIGITAL.</span></h1>
+                <p>Your technology. Your ideas. Your next move.</p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- =================================================
-           APPLICATION 04: ABOUT / FOUNDER PROFILE
-      ================================================== -->
-      <section class="desktop-window app-window" id="about-window" data-app-window="about" hidden>
-        <div class="window-titlebar">
-          <span>◉ &nbsp; PATKOOL Company Profile</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
+            <div class="desktop-icons">
+                <button class="desktop-icon" data-open-window="services-window">
+                    <span class="desktop-icon-image">⚙</span>
+                    <span>My Services</span>
+                </button>
+                <button class="desktop-icon" data-open-window="pricing-window">
+                    <span class="desktop-icon-image">▤</span>
+                    <span>Pricing</span>
+                </button>
+                <button class="desktop-icon" data-open-window="portfolio-window">
+                    <span class="desktop-icon-image">▣</span>
+                    <span>Portfolio</span>
+                </button>
+                <button class="desktop-icon" data-open-window="about-window">
+                    <span class="desktop-icon-image">◉</span>
+                    <span>About Us</span>
+                </button>
+                <button class="desktop-icon" data-open-window="knowledge-window">
+                    <span class="desktop-icon-image">▧</span>
+                    <span>Knowledge Hub</span>
+                </button>
+                <button class="desktop-icon" data-open-window="contact-window">
+                    <span class="desktop-icon-image">✉</span>
+                    <span>Contact</span>
+                </button>
+                <a class="desktop-icon" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
+                    <span class="desktop-icon-image">☏</span>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
 
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div class="app-brand"><strong>PATKOOL DIGITAL</strong><small>COMPANY INFORMATION</small></div>
-              <div class="app-nav-label">COMPANY PROFILE</div>
-              <button class="app-nav active" data-app-tab="about-founder">◉ &nbsp; Founder</button>
-              <button class="app-nav" data-app-tab="about-company">▣ &nbsp; Our Company</button>
-              <button class="app-nav" data-app-tab="about-mission">✦ &nbsp; Mission & Vision</button>
-              <button class="app-nav" data-app-tab="about-values">◇ &nbsp; Our Values</button>
-              <button class="app-nav" data-app-tab="about-location">⌖ &nbsp; Location</button>
-              <div class="app-sidebar-bottom">COMPANY PROFILE<br><small>A LawLessGanG LLC brand</small></div>
-            </aside>
-
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Company / <strong>About Us</strong></div>
-                <span class="app-live">● COMPANY PROFILE</span>
-              </div>
-
-              <div class="app-body">
-                <section class="app-tab-panel active" data-app-panel="about-founder">
-                  <div class="app-heading">
-                    <span class="eyebrow">THE PERSON BEHIND THE BRAND</span>
-                    <h2>Meet the founder.</h2>
-                    <p>A personal introduction to the person behind PATKOOL DIGITAL.</p>
-                  </div>
-
-                  <div class="founder-profile-panel">
-                    <div class="founder-image-frame">
-                      <img
-                        src="patkool-founder.JPG"
-                        alt="Patkool, founder of PATKOOL DIGITAL"
-                        class="founder-photo"
-                        loading="eager"
-                      >
-                      <div class="founder-image-caption">FOUNDER PROFILE</div>
+            <div class="desktop-feature">
+                <div class="desktop-feature-content">
+                    <span class="eyebrow">INNOVATE • SUPPORT • EMPOWER</span>
+                    <h2>Your digital partner for a smarter tomorrow.</h2>
+                    <p>
+                        From technical support and computer solutions
+                        to creative design, websites and automation.
+                        Let's make technology work for you.
+                    </p>
+                    <div class="desktop-feature-actions">
+                        <button class="primary-button" data-open-window="services-window">
+                            Explore Services →
+                        </button>
+                        <a class="secondary-button" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
+                            Talk to Us
+                        </a>
                     </div>
+                </div>
+            </div>
 
-                    <div class="founder-information">
-                      <span class="founder-role">FOUNDER & DIGITAL SOLUTIONS ENTREPRENEUR</span>
-                      <h3>Phathutshedzo Manngo</h3>
-                      <p>
-                        The vision behind PATKOOL DIGITAL is to bring together
-                        practical technology support, creativity and digital
-                        problem-solving under one roof.
-                      </p>
-                      <p>
-                        With an interest in IT, computer systems, automation
-                        and entrepreneurship, the goal is to build useful
-                        digital solutions that help people and businesses
-                        move forward.
-                      </p>
-                      <div class="founder-tags">
-                        <span>Technology</span><span>Entrepreneurship</span><span>Innovation</span>
-                      </div>
+            <!-- SERVICES -->
+            <section class="app-window desktop-window" id="services-window" hidden>
+                <div class="window-titlebar">
+                    <span>⚙ My Services</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
                     </div>
-                  </div>
-                </section>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">WHAT WE DO</span>
+                    <h2>Our Services</h2>
+                    <p>Practical technology and creative solutions for individuals and businesses.</p>
 
-                <section class="app-tab-panel" data-app-panel="about-company">
-                  <div class="app-heading"><span class="eyebrow">COMPANY PROFILE</span><h2>Technology with purpose.</h2><p>Meet the business behind the digital workstation.</p></div>
-                  <div class="app-feature-panel">
-                    <span class="app-feature-icon">P</span>
-                    <h3>PATKOOL DIGITAL</h3>
-                    <p>PATKOOL DIGITAL is a digital services brand operating under LawLessGanG LLC.</p>
-                    <p>We bring together IT support, digital productivity, graphic design, web development and automation to help individuals and businesses use technology more effectively.</p>
-                  </div>
-                  <div class="app-detail-grid">
-                    <article class="app-detail-card"><h3>Business brand</h3><p>PATKOOL DIGITAL</p></article>
-                    <article class="app-detail-card"><h3>Parent company</h3><p>LawLessGanG LLC</p></article>
-                  </div>
-                </section>
+                    <div class="window-service-grid">
+                        <article><h3>Computer & IT Support</h3><p>Windows installation, troubleshooting, printers, software, drivers and networking.</p></article>
+                        <article><h3>Digital Productivity</h3><p>CVs, cover letters, Word, Excel, PowerPoint, PDF documents and digital administration.</p></article>
+                        <article><h3>Graphic Design & Branding</h3><p>Logos, business cards, flyers, company profiles and brand identity.</p></article>
+                        <article><h3>Web Design & Development</h3><p>Business websites, landing pages, responsive design and maintenance.</p></article>
+                        <article><h3>Python & Automation</h3><p>File organisation, data handling and productivity automation.</p></article>
+                        <article><h3>Business IT Assistance</h3><p>Workstation setup, business email, shared devices and IT assistance.</p></article>
+                    </div>
+                    <a href="services.html" class="primary-button">Open Full Services Page →</a>
+                </div>
+            </section>
 
-                <section class="app-tab-panel" data-app-panel="about-mission">
-                  <div class="app-heading"><span class="eyebrow">OUR DIRECTION</span><h2>Mission & vision</h2></div>
-                  <div class="app-detail-card"><h3>Our mission</h3><p>To make practical digital solutions and technology support more accessible through reliable service, useful creativity and clear communication.</p></div>
-                  <div class="app-detail-card"><h3>Our vision</h3><p>To grow into a trusted digital solutions business that empowers individuals and businesses through technology, innovation and continuous learning.</p></div>
-                </section>
+            <!-- PRICING -->
+            <section class="app-window desktop-window" id="pricing-window" hidden>
+                <div class="window-titlebar">
+                    <span>▤ Pricing Centre</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">PRICING INFORMATION</span>
+                    <h2>Transparent, personalised pricing.</h2>
+                    <p>Our prices depend on the service, complexity and project requirements.</p>
+                    <div class="window-price-grid">
+                        <article><h3>IT Inspection</h3><strong>FREE</strong><p>Initial device inspection.</p></article>
+                        <article><h3>Windows Installation</h3><strong>R450–R750</strong><p>Standard pricing, subject to requirements.</p></article>
+                        <article><h3>CV Services</h3><strong>From R150</strong><p>Formatting and document improvements.</p></article>
+                    </div>
+                    <div class="app-notice">
+                        A personalised quote is provided before chargeable work begins. Customer approval is required.
+                    </div>
+                    <a href="pricing.html" class="primary-button">View Full Pricing Catalogue →</a>
+                </div>
+            </section>
 
-                <section class="app-tab-panel" data-app-panel="about-values">
-                  <div class="app-heading"><span class="eyebrow">OUR PRINCIPLES</span><h2>What guides our work.</h2></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Integrity</strong><span>Clear communication and honest expectations.</span></article>
-                    <article class="app-list-item"><strong>Practical innovation</strong><span>Technology should solve real problems.</span></article>
-                    <article class="app-list-item"><strong>Customer respect</strong><span>We respect customer time, information and approval.</span></article>
-                    <article class="app-list-item"><strong>Continuous growth</strong><span>We believe in learning, improving and delivering better work.</span></article>
-                  </div>
-                </section>
+            <!-- PORTFOLIO -->
+            <section class="app-window desktop-window" id="portfolio-window" hidden>
+                <div class="window-titlebar">
+                    <span>▣ Project Portfolio</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">OUR WORKSPACE</span>
+                    <h2>Projects & Demonstrations</h2>
+                    <p>Explore practical projects, demonstrations and creative work.</p>
+                    <div class="window-service-grid">
+                        <article><h3>Business Website</h3><p>Responsive website development.</p></article>
+                        <article><h3>Python Automation</h3><p>File organisation and productivity tools.</p></article>
+                        <article><h3>Brand Identity</h3><p>Visual identity and graphic design.</p></article>
+                        <article><h3>IT Support Demo</h3><p>Technical support demonstrations.</p></article>
+                    </div>
+                    <p class="small-note">Projects are presented according to their actual development status.</p>
+                    <a href="portfolio.html" class="primary-button">Open Portfolio →</a>
+                </div>
+            </section>
 
-                <section class="app-tab-panel" data-app-panel="about-location">
-                  <div class="app-heading"><span class="eyebrow">OUR OPERATING AREA</span><h2>Johannesburg, South Africa.</h2><p>Serving customers across Gauteng.</p></div>
-                  <div class="app-feature-panel"><h3>Service coverage</h3><p>Remote assistance and selected on-site services are available. Device drop-off, mutually agreed meetups and courier arrangements can be discussed where appropriate.</p></div>
-                </section>
-              </div>
+            <!-- ABOUT -->
+            <section class="app-window desktop-window" id="about-window" hidden>
+                <div class="window-titlebar">
+                    <span>◉ About PATKOOL DIGITAL</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">OUR IDENTITY</span>
+                    <h2>Technology with purpose.</h2>
+                    <div class="founder-profile-panel">
+                        <div class="founder-image-frame">
+                            <img src="patkool-founder.JPG" class="founder-photo" alt="Founder of PATKOOL DIGITAL">
+                            <div class="founder-image-caption">FOUNDER • PATKOOL DIGITAL</div>
+                        </div>
+                        <div class="founder-information">
+                            <span class="founder-role">FOUNDER & DIGITAL SOLUTIONS BUILDER</span>
+                            <h3>Building with purpose.</h3>
+                            <p>
+                                PATKOOL DIGITAL is a digital services brand operating
+                                under LawLessGanG LLC. We believe technology should
+                                make everyday life and business easier.
+                            </p>
+                            <p>
+                                Our focus is practical IT support, creative services,
+                                web development and digital solutions.
+                            </p>
+                            <div class="founder-tags">
+                                <span>Technology</span><span>Creativity</span><span>Innovation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="about.html" class="primary-button">Discover Our Story →</a>
+                </div>
+            </section>
 
-              <div class="app-statusbar"><span>Company Profile · PATKOOL DIGITAL</span><span>Powered by LawLessGanG LLC</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <!-- KNOWLEDGE -->
+            <section class="app-window desktop-window" id="knowledge-window" hidden>
+                <div class="window-titlebar">
+                    <span>▧ Knowledge Hub</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">LEARN SOMETHING NEW</span>
+                    <h2>Knowledge Hub</h2>
+                    <p>Explore practical technology tips, digital productivity and computer care.</p>
+                    <a href="knowledge.html" class="primary-button">Explore Knowledge Hub →</a>
+                </div>
+            </section>
 
-      <!-- =================================================
-           APPLICATION 05: KNOWLEDGE CENTRE
-      ================================================== -->
-      <section class="desktop-window app-window" id="knowledge-window" data-app-window="knowledge" hidden>
-        <div class="window-titlebar">
-          <span>▧ &nbsp; PATKOOL Knowledge Centre</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
+            <!-- CONTACT -->
+            <section class="app-window desktop-window" id="contact-window" hidden>
+                <div class="window-titlebar">
+                    <span>✉ Contact Centre</span>
+                    <div class="window-controls">
+                        <button data-minimize-window aria-label="Minimise">−</button>
+                        <button data-maximize-window aria-label="Maximise">□</button>
+                        <button data-close-window aria-label="Close">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <span class="eyebrow">LET'S CONNECT</span>
+                    <h2>How can we help?</h2>
+                    <p>Tell us about your project, technical issue or business requirements.</p>
+                    <div class="contact-detail">
+                        <strong>Email</strong>
+                        <a href="mailto:patkooldigital@gmail.com">patkooldigital@gmail.com</a>
+                    </div>
+                    <div class="contact-detail">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">+27 79 191 3425</a>
+                    </div>
+                    <a href="contact.html" class="primary-button">Open Contact Page →</a>
+                </div>
+            </section>
 
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div class="app-brand"><strong>PATKOOL DIGITAL</strong><small>KNOWLEDGE CENTRE</small></div>
-              <div class="app-nav-label">LEARNING LIBRARY</div>
-              <button class="app-nav active" data-app-tab="knowledge-home">▦ &nbsp; Overview</button>
-              <button class="app-nav" data-app-tab="knowledge-computer">⌘ &nbsp; Computer Care</button>
-              <button class="app-nav" data-app-tab="knowledge-security">◇ &nbsp; Digital Safety</button>
-              <button class="app-nav" data-app-tab="knowledge-productivity">▤ &nbsp; Productivity</button>
-              <button class="app-nav" data-app-tab="knowledge-help">? &nbsp; Get Assistance</button>
-              <div class="app-sidebar-bottom">KNOWLEDGE BASE<br><small>Learn something useful</small></div>
-            </aside>
+            <!-- START MENU -->
+            <section class="start-menu" id="start-menu" hidden>
+                <div class="start-menu-header">
+                    <div class="start-menu-logo">P</div>
+                    <div><strong>PATKOOL DIGITAL</strong><small>Your digital workspace</small></div>
+                </div>
+                <p class="start-menu-label">PINNED APPLICATIONS</p>
+                <div class="start-menu-apps">
+                    <button data-open-window="services-window">⚙ <span>Services</span></button>
+                    <button data-open-window="pricing-window">▤ <span>Pricing</span></button>
+                    <button data-open-window="portfolio-window">▣ <span>Portfolio</span></button>
+                    <button data-open-window="about-window">◉ <span>About</span></button>
+                    <button data-open-window="knowledge-window">▧ <span>Knowledge Hub</span></button>
+                    <button data-open-window="contact-window">✉ <span>Contact</span></button>
+                </div>
+                <div class="start-menu-footer">
+                    <span>LawLessGanG LLC</span><span>Version 1.0</span>
+                </div>
+            </section>
 
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Learning / <strong>Knowledge Centre</strong></div>
-                <span class="app-live">● LEARNING MODE</span>
-              </div>
+            <!-- TASKBAR -->
+            <footer class="desktop-taskbar">
+                <button id="start-menu-button" class="taskbar-start" data-start-toggle aria-label="Start menu">⊞</button>
+                <div class="taskbar-brand">PATKOOL DIGITAL</div>
+                <div class="taskbar-open-apps" id="taskbar-open-apps"></div>
+                <div class="taskbar-system">
+                    <span class="taskbar-online"><span class="status-dot"></span> Online</span>
+                    <span id="desktop-clock">00:00</span>
+                    <span id="desktop-date"></span>
+                </div>
+            </footer>
 
-              <div class="app-body">
-                <section class="app-tab-panel active" data-app-panel="knowledge-home">
-                  <div class="app-heading"><span class="eyebrow">KNOWLEDGE BASE</span><h2>Learn. Understand. Improve.</h2><p>A growing collection of practical technology and digital productivity guidance.</p></div>
-                  <div class="app-card-grid">
-                    <article class="app-card"><span class="app-card-icon">⌘</span><h3>Computer Care</h3><p>Helpful habits for maintaining your computer.</p><button class="app-card-link" data-app-tab="knowledge-computer">Explore →</button></article>
-                    <article class="app-card"><span class="app-card-icon">◇</span><h3>Digital Safety</h3><p>Understand safer online habits and account protection.</p><button class="app-card-link" data-app-tab="knowledge-security">Explore →</button></article>
-                    <article class="app-card"><span class="app-card-icon">▤</span><h3>Productivity</h3><p>Organise your work and improve digital workflows.</p><button class="app-card-link" data-app-tab="knowledge-productivity">Explore →</button></article>
-                  </div>
-                  <a class="app-action" href="knowledge.html">Open Knowledge Library ↗</a>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="knowledge-computer">
-                  <div class="app-heading"><span class="eyebrow">COMPUTER CARE</span><h2>Look after your computer.</h2></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Keep your system updated</strong><span>Install operating system and software updates from trusted sources.</span></article>
-                    <article class="app-list-item"><strong>Back up important files</strong><span>Keep another copy of important personal and business documents.</span></article>
-                    <article class="app-list-item"><strong>Manage storage</strong><span>Monitor available storage and remove software you no longer use.</span></article>
-                    <article class="app-list-item"><strong>Protect your hardware</strong><span>Keep devices ventilated, clean and protected from physical damage.</span></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="knowledge-security">
-                  <div class="app-heading"><span class="eyebrow">DIGITAL SAFETY</span><h2>Stay safer online.</h2></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Use unique passwords</strong><span>Avoid reusing passwords across important accounts.</span></article>
-                    <article class="app-list-item"><strong>Check suspicious links</strong><span>Be careful with unexpected messages, attachments and login pages.</span></article>
-                    <article class="app-list-item"><strong>Enable two-factor authentication</strong><span>Add another layer of protection where supported.</span></article>
-                    <article class="app-list-item"><strong>Keep private information private</strong><span>Think before sharing personal or business information online.</span></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="knowledge-productivity">
-                  <div class="app-heading"><span class="eyebrow">DIGITAL PRODUCTIVITY</span><h2>Work smarter.</h2></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Organise your files</strong><span>Use clear folder names and consistent file naming.</span></article>
-                    <article class="app-list-item"><strong>Use document templates</strong><span>Save time with reusable templates for recurring tasks.</span></article>
-                    <article class="app-list-item"><strong>Keep your work backed up</strong><span>Protect important documents from accidental loss.</span></article>
-                    <article class="app-list-item"><strong>Automate repetitive tasks</strong><span>Look for safe ways to simplify recurring computer workflows.</span></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="knowledge-help">
-                  <div class="app-heading"><span class="eyebrow">SUPPORT DESK</span><h2>Need a little help?</h2><p>Our team can help you understand available support options.</p></div>
-                  <div class="app-feature-panel"><h3>Talk to PATKOOL DIGITAL</h3><p>Describe your issue or question and we'll discuss the next steps with you.</p><a class="app-action" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Contact Support ↗</a></div>
-                </section>
-              </div>
-
-              <div class="app-statusbar"><span>Knowledge Centre · Learning resources</span><span>Keep learning</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================
-           APPLICATION 06: CONTACT CENTRE
-      ================================================== -->
-      <section class="desktop-window app-window" id="contact-window" data-app-window="contact" hidden>
-        <div class="window-titlebar">
-          <span>✉ &nbsp; PATKOOL Communication Centre</span>
-          <div class="window-controls">
-            <button data-minimize-window aria-label="Minimise">−</button>
-            <button data-maximize-window aria-label="Maximise">□</button>
-            <button data-close-window aria-label="Close">×</button>
-          </div>
-        </div>
-
-        <div class="window-content app-window-content">
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div class="app-brand"><strong>PATKOOL DIGITAL</strong><small>COMMUNICATION CENTRE</small></div>
-              <div class="app-nav-label">CONNECT WITH US</div>
-              <button class="app-nav active" data-app-tab="contact-overview">▦ &nbsp; Overview</button>
-              <button class="app-nav" data-app-tab="contact-whatsapp">☏ &nbsp; WhatsApp</button>
-              <button class="app-nav" data-app-tab="contact-email">＠ &nbsp; Email</button>
-              <button class="app-nav" data-app-tab="contact-enquiry">☷ &nbsp; Enquiry Guide</button>
-              <div class="app-sidebar-bottom">CUSTOMER SUPPORT<br><small>Johannesburg, South Africa</small></div>
-            </aside>
-
-            <div class="app-main">
-              <div class="app-toolbar">
-                <div class="app-breadcrumb">Applications / Communication / <strong>Contact Desk</strong></div>
-                <span class="app-live">● CONTACT OPTIONS</span>
-              </div>
-
-              <div class="app-body">
-                <section class="app-tab-panel active" data-app-panel="contact-overview">
-                  <div class="app-heading"><span class="eyebrow">CUSTOMER COMMUNICATION</span><h2>Let's get your project moving.</h2><p>Choose a contact channel and tell us what you need help with.</p></div>
-                  <div class="app-card-grid">
-                    <article class="app-card"><span class="app-card-icon">☏</span><h3>WhatsApp</h3><p>Message us about a device issue, service enquiry or project.</p><button class="app-card-link" data-app-tab="contact-whatsapp">Open WhatsApp details →</button></article>
-                    <article class="app-card"><span class="app-card-icon">＠</span><h3>Email</h3><p>Send a detailed enquiry or project description.</p><button class="app-card-link" data-app-tab="contact-email">Open email details →</button></article>
-                  </div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="contact-whatsapp">
-                  <div class="app-heading"><span class="eyebrow">DIRECT COMMUNICATION</span><h2>WhatsApp support</h2><p>Use WhatsApp to discuss your service enquiry or project requirements.</p></div>
-                  <div class="app-feature-panel"><span class="app-feature-icon">☏</span><h3>+27 79 191 3425</h3><p>Send us a message and explain what you need assistance with.</p><a class="app-action" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Start WhatsApp conversation ↗</a></div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="contact-email">
-                  <div class="app-heading"><span class="eyebrow">EMAIL COMMUNICATION</span><h2>Send us an email.</h2><p>Useful for detailed enquiries, written requests and project information.</p></div>
-                  <div class="app-feature-panel"><span class="app-feature-icon">＠</span><h3>patkooldigital@gmail.com</h3><p>Send your enquiry and include the service you are interested in.</p><a class="app-action" href="mailto:patkooldigital@gmail.com">Compose email ↗</a></div>
-                </section>
-
-                <section class="app-tab-panel" data-app-panel="contact-enquiry">
-                  <div class="app-heading"><span class="eyebrow">ENQUIRY GUIDE</span><h2>Help us understand your request.</h2><p>A little information helps us respond more accurately.</p></div>
-                  <div class="app-list">
-                    <article class="app-list-item"><strong>Computer support</strong><span>Include your device type, operating system and a description of the problem.</span></article>
-                    <article class="app-list-item"><strong>CVs and documents</strong><span>Tell us which document you need, its purpose and any relevant deadline.</span></article>
-                    <article class="app-list-item"><strong>Graphic design</strong><span>Describe the design, its intended use and any existing brand materials.</span></article>
-                    <article class="app-list-item"><strong>Websites and automation</strong><span>Explain your goals, desired features and expected outcome.</span></article>
-                  </div>
-                </section>
-              </div>
-
-              <div class="app-statusbar"><span>Communication Centre · Customer enquiries</span><span>Johannesburg, South Africa</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- START MENU -->
-      <section class="start-menu" id="start-menu" hidden>
-        <div class="start-menu-header">
-          <div class="start-menu-logo">P</div>
-          <div><strong>PATKOOL DIGITAL</strong><small>Your digital workspace</small></div>
-        </div>
-        <p class="start-menu-label">PINNED APPLICATIONS</p>
-        <div class="start-menu-apps">
-          <button data-open-window="services-window">⚙ <span>Services Manager</span></button>
-          <button data-open-window="pricing-window">▤ <span>Pricing Centre</span></button>
-          <button data-open-window="portfolio-window">▣ <span>Portfolio</span></button>
-          <button data-open-window="about-window">◉ <span>About Us</span></button>
-          <button data-open-window="knowledge-window">▧ <span>Knowledge Hub</span></button>
-          <button data-open-window="contact-window">✉ <span>Contact Centre</span></button>
-        </div>
-        <div class="start-menu-footer">
-          <span>LawLessGanG LLC</span>
-          <span>Digital Workstation</span>
-        </div>
-      </section>
-
-    </section>
-
-    <!-- TASKBAR -->
-    <footer class="desktop-taskbar">
-      <button id="start-menu-button" class="taskbar-start" aria-label="Start menu">⊞</button>
-      <div class="taskbar-brand">PATKOOL DIGITAL</div>
-      <div class="taskbar-open-apps" id="taskbar-open-apps"></div>
-      <div class="taskbar-system">
-        <span class="taskbar-online"><span class="status-dot"></span> Online</span>
-        <span id="desktop-clock">00:00</span>
-        <span id="desktop-date"></span>
-      </div>
-    </footer>
-
-  </main>
-
-  <!-- MOBILE WORKSPACE -->
-  <section class="mobile-desktop">
-    <div class="mobile-desktop-heading">
-      <span class="eyebrow">PATKOOL DIGITAL</span>
-      <h1>Your digital partner.</h1>
-      <p>Explore our services, projects and solutions.</p>
+        </section>
     </div>
-    <div class="mobile-app-grid">
-      <button data-open-window="services-window">⚙<span>Services</span></button>
-      <button data-open-window="pricing-window">▤<span>Pricing</span></button>
-      <button data-open-window="portfolio-window">▣<span>Portfolio</span></button>
-      <button data-open-window="about-window">◉<span>About</span></button>
-      <button data-open-window="knowledge-window">▧<span>Knowledge</span></button>
-      <button data-open-window="contact-window">✉<span>Contact</span></button>
+
+    <!-- FOOTER -->
+    <div class="desktop-footer">
+        <span>PATKOOL DIGITAL</span>
+        <span>Powered by LawLessGanG LLC</span>
+        <span>© <span data-current-year>2026</span></span>
     </div>
-    <a class="primary-button" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="desktop-footer">
-    <span>PATKOOL DIGITAL</span>
-    <span>Powered by LawLessGanG LLC</span>
-    <span>© <span data-current-year>2026</span></span>
-  </footer>
+    <!-- AI PLACEHOLDER -->
+    <button id="ai-assistant-button" aria-label="Open PATKOOL AI">✦ PATKOOL AI</button>
 
-  <!-- AI ASSISTANT PLACEHOLDER -->
-  <button id="ai-assistant-button" aria-label="Open PATKOOL AI">✦ PATKOOL AI</button>
+    <div id="ai-assistant-panel" hidden>
+        <button id="ai-close-button" aria-label="Close assistant">×</button>
+        <h3>PATKOOL AI</h3>
+        <p>Your digital assistant is being developed. Contact our team for assistance in the meantime.</p>
+        <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Talk to our team</a>
+    </div>
 
-  <section id="ai-assistant-panel" hidden>
-    <button id="ai-close-button" aria-label="Close assistant">×</button>
-    <h3>PATKOOL AI</h3>
-    <p>Our digital assistant is being developed. For service information and enquiries, contact our team directly.</p>
-    <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Talk to our team ↗</a>
-  </section>
+</main>
 
 </body>
 </html>
