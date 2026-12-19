@@ -1,27 +1,38 @@
-/* =========================================================
-   PATKOOL DIGITAL — MOBILE WORKSTATION FIX
-   Premium mobile navigation and responsive layout
-   ========================================================= */
+/* PATKOOL DIGITAL — MOBILE RESTORATION */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    background: #061326 !important;
+    overflow-x: hidden;
+}
+
+body {
+    color: #f4f8ff;
+}
+
+.computer-desktop {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    background: #061326;
+}
 
 .mobile-desktop {
     display: none;
 }
 
 @media screen and (max-width: 650px) {
-
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
-    .computer-desktop,
-    #website {
-        width: 100%;
-        min-height: 100vh;
-        overflow-x: hidden;
-    }
 
     .desktop-topbar,
     .desktop-shell,
@@ -33,51 +44,55 @@
         display: block !important;
         width: 100%;
         min-height: 100vh;
-        box-sizing: border-box;
-        padding: 55px 22px 42px;
-        color: #eef6ff;
+        margin: 0 !important;
+        padding: 30px 20px 45px;
+        font-family: "Segoe UI", Arial, sans-serif !important;
+        color: #f4f8ff;
         background:
-            radial-gradient(ellipse at 85% 8%, rgba(0, 145, 255, 0.19), transparent 38%),
-            radial-gradient(ellipse at 5% 65%, rgba(0, 89, 190, 0.13), transparent 42%),
-            linear-gradient(155deg, #071629 0%, #091d35 48%, #061225 100%);
+            radial-gradient(ellipse at 85% 8%, rgba(0, 145, 255, .16), transparent 38%),
+            linear-gradient(155deg, #071629, #091d35 50%, #061225);
+    }
+
+    .mobile-desktop * {
+        font-family: "Segoe UI", Arial, sans-serif !important;
     }
 
     .mobile-desktop-heading {
-        margin-bottom: 34px;
+        margin: 0 0 34px;
     }
 
     .mobile-desktop-heading .eyebrow {
-        display: inline-block;
-        margin-bottom: 13px;
-        color: #39baff;
-        font-size: 11px;
+        display: block;
+        margin-bottom: 12px;
+        color: #27d9ff;
+        font-size: 10px;
         font-weight: 800;
-        letter-spacing: 3px;
+        letter-spacing: 2.5px;
     }
 
     .mobile-desktop-heading h1 {
         max-width: 340px;
         margin: 0 0 12px;
-        color: #f4f9ff;
-        font-size: clamp(32px, 9vw, 43px);
-        font-weight: 800;
-        line-height: 1.12;
-        letter-spacing: -1.5px;
+        color: #f4f8ff;
+        font-size: clamp(27px, 7.5vw, 35px);
+        font-weight: 750;
+        line-height: 1.18;
+        letter-spacing: -.8px;
     }
 
     .mobile-desktop-heading p {
         margin: 0;
-        color: #9eb4cc;
+        color: #9db0c8;
         font-size: 14px;
-        line-height: 1.7;
+        line-height: 1.6;
     }
 
     .mobile-app-grid {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 13px;
+        gap: 12px;
         width: 100%;
-        margin: 0 0 30px;
+        margin: 0 0 26px;
     }
 
     .mobile-app-grid button {
@@ -85,34 +100,30 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 13px;
+        gap: 11px;
         min-width: 0;
-        min-height: 112px;
-        padding: 17px 7px;
-        border: 1px solid rgba(93, 175, 255, 0.2);
-        border-radius: 17px;
-        background: linear-gradient(145deg, rgba(23, 54, 88, 0.96), rgba(9, 27, 49, 0.96));
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        color: #f2f8ff;
-        font-family: inherit;
-        font-size: 28px;
+        min-height: 100px;
+        padding: 13px 5px;
+        border: 1px solid rgba(119, 169, 224, .22);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #122b49, #091b32);
+        color: #f4f8ff;
+        font-size: 25px;
+        box-shadow: 0 7px 20px rgba(0, 0, 0, .18);
         cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .mobile-app-grid button:active {
-        transform: scale(0.96);
-        border-color: #31b8ff;
-        background: #12375b;
     }
 
     .mobile-app-grid button span {
         display: block;
-        color: #d8e9fb;
-        font-size: 12px;
+        color: #dce9f8;
+        font-size: 11px;
         font-weight: 650;
-        letter-spacing: 0.2px;
+    }
+
+    .mobile-app-grid button:active {
+        border-color: #27d9ff;
+        background: #12375b;
+        transform: scale(.97);
     }
 
     .mobile-desktop > .primary-button {
@@ -120,57 +131,42 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 54px;
-        box-sizing: border-box;
-        padding: 15px 20px;
-        border: 1px solid rgba(93, 199, 255, 0.5);
-        border-radius: 13px;
-        background: linear-gradient(110deg, #0878d1, #00a9e8);
-        box-shadow: 0 8px 24px rgba(0, 132, 220, 0.22);
+        min-height: 52px;
+        margin: 0;
+        padding: 14px 18px;
+        border: 1px solid rgba(39, 217, 255, .45);
+        border-radius: 12px;
+        background: linear-gradient(110deg, #126ee5, #16a5e9);
         color: #ffffff !important;
         font-size: 14px;
-        font-weight: 750;
+        font-weight: 700;
         text-align: center;
         text-decoration: none;
-    }
-
-    .mobile-desktop > .primary-button:active {
-        transform: scale(0.98);
     }
 
     .desktop-footer {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px 15px;
-        padding: 20px 12px;
-        background: #050f1e;
+        gap: 8px 14px;
+        min-height: 45px;
+        padding: 15px 10px;
+        background: #030d1b;
         color: #849ab2;
-        font-size: 10px;
+        font-size: 9px;
         text-align: center;
     }
 
-    /* Keep opened application windows usable on mobile */
     .desktop-window:not([hidden]) {
         position: fixed !important;
         z-index: 9999 !important;
-        inset: 12px !important;
+        inset: 10px !important;
         width: auto !important;
-        height: auto !important;
         max-width: none !important;
         max-height: none !important;
         overflow: auto !important;
-        border-radius: 15px;
-        background: #091a2d;
-    }
-
-    .desktop-window .window-content {
-        padding: 20px 16px;
-    }
-
-    .desktop-window .window-service-grid,
-    .desktop-window .window-price-grid {
-        grid-template-columns: 1fr !important;
+        border-radius: 13px;
+        background: #091a30;
     }
 
     .desktop-window .window-titlebar {
@@ -179,22 +175,13 @@
         z-index: 2;
     }
 
-    .desktop-window .window-content h2 {
-        font-size: 25px;
-        line-height: 1.2;
+    .desktop-window .window-content {
+        padding: 18px 15px;
     }
 
-    .desktop-window .window-content p {
-        line-height: 1.65;
-    }
-
-    .desktop-window .primary-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        max-width: 100%;
-        box-sizing: border-box;
-        text-align: center;
+    .desktop-window .window-service-grid,
+    .desktop-window .window-price-grid {
+        grid-template-columns: 1fr !important;
     }
 
     .start-menu:not([hidden]) {
@@ -202,11 +189,6 @@
         z-index: 10000 !important;
         inset: auto 10px 12px !important;
         width: auto !important;
-        max-width: none !important;
-    }
-
-    .desktop-footer {
-        line-height: 1.6;
     }
 }
 
