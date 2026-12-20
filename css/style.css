@@ -1731,3 +1731,182 @@ footer:not(.desktop-taskbar) {
     width: 100%;
     z-index: 100;
 }
+
+/* =====================================
+   PATKOOL DIGITAL — THE STRATEGY ROOM
+===================================== */
+
+.strategy-room {
+    position: relative;
+    width: 100%;
+    padding: 65px 28px;
+    margin-top: 55px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%,
+        rgba(0, 115, 255, .13), transparent 65%),
+        linear-gradient(145deg, #061326, #020914);
+    border: 1px solid rgba(0, 153, 255, .22);
+    border-radius: 18px;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .35);
+}
+
+.strategy-heading {
+    max-width: 700px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.strategy-heading .eyebrow,
+.strategy-info .eyebrow {
+    color: #36baff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.strategy-heading h2 {
+    margin: 12px 0;
+    color: #f4f8ff;
+    font-size: clamp(27px, 5vw, 44px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.strategy-heading h2 span {
+    color: #28aaff;
+    text-shadow: 0 0 25px rgba(0, 153, 255, .4);
+}
+
+.strategy-heading p {
+    color: #9aafc9;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.strategy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+    align-items: center;
+    gap: 35px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.strategy-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 8px;
+    background: #071a31;
+    border: 1px solid rgba(52, 177, 255, .5);
+    border-radius: 12px;
+    box-shadow:
+        0 0 35px rgba(0, 119, 255, .16),
+        inset 0 0 25px rgba(0, 0, 0, .5);
+}
+
+.strategy-square {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    border: none;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 4vw, 38px);
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.strategy-square.light {
+    background: #b9d6ed;
+    color: #08203a;
+}
+
+.strategy-square.dark {
+    background: #12314f;
+    color: #eaf7ff;
+}
+
+.strategy-square:hover {
+    position: relative;
+    z-index: 2;
+    background: #168de0;
+    color: white;
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(0, 153, 255, .7);
+}
+
+.strategy-square:focus-visible {
+    outline: 3px solid #36c4ff;
+    outline-offset: -3px;
+    z-index: 3;
+}
+
+.strategy-square.selected {
+    background: #087bc5;
+    color: white;
+    box-shadow: inset 0 0 0 3px #64d4ff;
+}
+
+.strategy-info {
+    min-height: 210px;
+    padding: 28px;
+    background: rgba(9, 29, 52, .85);
+    border: 1px solid rgba(51, 165, 255, .25);
+    border-radius: 14px;
+}
+
+.strategy-info h3 {
+    margin: 17px 0 12px;
+    color: #f3f8ff;
+    font-size: 24px;
+}
+
+.strategy-info p {
+    color: #9db4cd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.strategy-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 32px;
+    color: #4a9bd0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    .strategy-room {
+        padding: 38px 14px;
+        margin-top: 35px;
+    }
+
+    .strategy-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .strategy-board {
+        max-width: 440px;
+        margin: auto;
+        padding: 5px;
+    }
+
+    .strategy-info {
+        min-height: 150px;
+        padding: 21px;
+    }
+
+    .strategy-footer {
+        gap: 15px;
+        font-size: 9px;
+    }
+}
