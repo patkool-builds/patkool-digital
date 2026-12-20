@@ -117,35 +117,17 @@
         <div class="section-heading">
           <span class="eyebrow">PROJECT ENQUIRY</span>
           <h2>Tell us what you're working on.</h2>
-          <p>
-            Complete the form below. Your enquiry will be sent directly to our system.
-          </p>
+          <p>Complete the form below. Your enquiry will be sent directly to our system.</p>
         </div>
 
         <div class="service-card">
           <form id="quote-form">
 
             <label for="customer-name">Your name *</label>
-            <input
-              type="text"
-              id="customer-name"
-              name="name"
-              placeholder="Enter your name"
-              autocomplete="name"
-              maxlength="120"
-              required
-            >
+            <input type="text" id="customer-name" name="name" placeholder="Enter your name" autocomplete="name" maxlength="120" required>
 
             <label for="customer-contact">Email address or WhatsApp number *</label>
-            <input
-              type="text"
-              id="customer-contact"
-              name="contact"
-              placeholder="How can we reach you?"
-              autocomplete="email"
-              maxlength="150"
-              required
-            >
+            <input type="text" id="customer-contact" name="contact" placeholder="How can we reach you?" autocomplete="email" maxlength="150" required>
 
             <label for="requested-service">What service do you need? *</label>
             <select id="requested-service" name="service" required>
@@ -161,14 +143,7 @@
             </select>
 
             <label for="project-details">Tell us a little about your request *</label>
-            <textarea
-              id="project-details"
-              name="details"
-              rows="5"
-              placeholder="Describe the problem, project or service you're interested in..."
-              maxlength="5000"
-              required
-            ></textarea>
+            <textarea id="project-details" name="details" rows="5" placeholder="Describe the problem, project or service you're interested in..." maxlength="5000" required></textarea>
 
             <label for="preferred-contact">Preferred contact method</label>
             <select id="preferred-contact" name="preferred-contact">
@@ -178,16 +153,9 @@
               <option>Phone call</option>
             </select>
 
-            <!-- Hidden spam trap -->
             <div aria-hidden="true" style="position:absolute;left:-9999px;">
               <label for="website-address">Leave this field empty</label>
-              <input
-                type="text"
-                id="website-address"
-                name="website-address"
-                tabindex="-1"
-                autocomplete="off"
-              >
+              <input type="text" id="website-address" name="website-address" tabindex="-1" autocomplete="off">
             </div>
 
             <p id="form-message" class="small-note" role="status" aria-live="polite">
@@ -351,8 +319,7 @@
               email: email,
               phone: phone,
               service: service,
-              message: fullMessage,
-              status: 'New'
+              message: fullMessage
             }]);
 
           if (error) throw error;
