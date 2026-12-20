@@ -1722,3 +1722,12 @@ footer:not(.desktop-taskbar) {
         }
     }
 }
+/* FIX: KEEP TASKBAR AT SCREEN BOTTOM */
+.desktop-taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 100;
+}
