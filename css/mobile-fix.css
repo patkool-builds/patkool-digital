@@ -1,12 +1,30 @@
-/* PATKOOL DIGITAL — RESPONSIVE RESTORATION */
+/* PATKOOL DIGITAL — MOBILE RESTORATION */
 
-/* Keep the original workstation layout on every screen. */
 .mobile-desktop {
     display: none !important;
 }
 
-/* Remove the unfinished AI assistant from the customer interface. */
-#ai-assistant-button,
-#ai-assistant-panel {
-    display: none !important;
+/* Keep application windows clear of the bottom taskbar. */
+@media (max-width: 650px) {
+
+    .desktop-window {
+        max-height: calc(100dvh - 125px);
+    }
+
+    .desktop-window.maximized {
+        height: calc(100dvh - 125px);
+        max-height: calc(100dvh - 125px);
+    }
+
+    .window-content {
+        max-height: calc(100dvh - 185px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 19px 15px
+            calc(95px + env(safe-area-inset-bottom));
+    }
+
+    .desktop-taskbar {
+        z-index: 30;
+    }
 }
