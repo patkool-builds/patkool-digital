@@ -441,7 +441,58 @@ document.addEventListener("DOMContentLoaded", () => {
             const paragraph = strategyInfo.querySelector("p");
 
             if (heading) heading.textContent = department.name;
-            if (paragraph) paragraph.textContent = department.description;
+            if (paragraph) paragraph.textContent = department.
+            let exploreButton = strategyInfo.querySelector(
+                ".strategy-explore-button"
+            );
+
+            if (!exploreButton) {
+                exploreButton = document.createElement("button");
+                exploreButton.type = "button";
+                exploreButton.className =
+                    "primary-button strategy-explore-button";
+                exploreButton.textContent =
+                    "Explore This Department →";
+
+                strategyInfo.appendChild(exploreButton);
+            }
+
+            const targets = {
+                rook: "Computer & IT Support",
+                knight: "Web Design & Development",
+                bishop: "Graphic Design & Branding",
+                queen: "Digital Productivity"
+            };
+
+            exploreButton.onclick = () => {
+                openWindow("services-window");
+
+                const targetTitle =
+                    targets[selectedPiece.dataset.department];
+
+                const serviceCards = document.querySelectorAll(
+                    "#services-window .window-service-grid article"
+                );
+
+                const targetCard = Array.from(serviceCards).find(
+                    card => card.querySelector("h3")?.textContent.trim()
+                        === targetTitle
+                );
+
+                if (targetCard) {
+                    targetCard.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                    targetCard.style.outline = "2px solid #28aaff";
+
+                    window.setTimeout(() => {
+                        targetCard.style.outline = "";
+                    }, 2000);
+                }
+            };
+
                 
         });
     }
