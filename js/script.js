@@ -340,5 +340,110 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTaskbar();
     updateClock();
 
+    /* -----------------------------------------------------
+       THE STRATEGY ROOM — INTERACTIVE CHESSBOARD
+    ----------------------------------------------------- */
+
+    const strategyBoard = document.getElementById("strategy-board");
+    const strategyInfo = document.getElementById("strategy-info");
+
+    if (strategyBoard && strategyInfo) {
+
+        const departments = {
+            rook: {
+                symbol: "♜",
+                name: "IT SUPPORT",
+                description: "Technology should work for you, not against you. Explore computer troubleshooting, Windows installation, system optimisation, printer support and technical assistance."
+            },
+            knight: {
+                symbol: "♞",
+                name: "WEB & DEVELOPMENT",
+                description: "Ideas deserve a digital home. Explore website design, web development, responsive layouts and Python automation solutions."
+            },
+            bishop: {
+                symbol: "♝",
+                name: "CREATIVE DESIGN",
+                description: "Make your brand impossible to ignore. Explore logo design, digital flyers, business cards and professional visual identity."
+            },
+            queen: {
+                symbol: "♛",
+                name: "DIGITAL & BUSINESS SOLUTIONS",
+                description: "Smart solutions for ambitious people and businesses. Explore CV services, document support, office assistance and digital business services."
+            }
+        };
+
+        const piecePositions = {
+            "7-0": "rook",
+            "7-2": "knight",
+            "7-5": "bishop",
+            "7-3": "queen"
+        };
+
+        strategyBoard.innerHTML = "";
+
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+
+                const square = document.createElement("button");
+                square.type = "button";
+                square.className = "strategy-square";
+
+                square.classList.add(
+                    (row + col) % 2 === 0 ? "light" : "dark"
+                );
+
+                const position = `${row}-${col}`;
+                const department = piecePositions[position];
+
+                if (department) {
+                    const piece = departments[department];
+
+                    square.classList.add("strategy-piece");
+                    square.dataset.department = department;
+                    square.textContent = piece.symbol;
+                    square.setAttribute(
+                        "aria-label",
+                        `Explore ${piece.name}`
+                    );
+                    square.title = `Explore ${piece.name}`;
+                } else {
+                    square.setAttribute(
+                        "aria-label",
+                        `Chessboard square ${row + 1}, ${col + 1}`
+                    );
+                }
+
+                strategyBoard.appendChild(square);
+            }
+        }
+
+        strategyBoard.addEventListener("click", (event) => {
+
+            const selectedPiece = event.target.closest(
+                ".strategy-square[data-department]"
+            );
+
+            if (!selectedPiece) return;
+
+            const department =
+                departments[selectedPiece.dataset.department];
+
+            strategyBoard.querySelectorAll(".strategy-piece")
+                .forEach((piece) => {
+                    piece.classList.remove("selected");
+                    piece.setAttribute("aria-pressed", "false");
+                });
+
+            selectedPiece.classList.add("selected");
+            selectedPiece.setAttribute("aria-pressed", "true");
+
+            const heading = strategyInfo.querySelector("h3");
+            const paragraph = strategyInfo.querySelector("p");
+
+            if (heading) heading.textContent = department.name;
+            if (paragraph) paragraph.textContent = department.description;
+        });
+    }
+
     console.log("PATKOOL DIGITAL workstation initialized successfully.");
 });
