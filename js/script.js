@@ -340,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTaskbar();
     updateClock();
        
+
     /* -----------------------------------------------------
        THE STRATEGY ROOM — FOUR SIGNATURE PIECES
     ----------------------------------------------------- */
@@ -354,38 +355,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 symbol: "♜",
                 name: "IT SUPPORT",
                 label: "TECHNOLOGY & SYSTEMS",
-                description: "Computer troubleshooting, Windows installation, system optimisation, printer support and technical assistance."
+                description: "Computer troubleshooting, Windows installation, system optimisation, printer support and technical assistance.",
+                destination: "it-support"
             },
+
             knight: {
                 symbol: "♞",
                 name: "WEB & DEVELOPMENT",
                 label: "DIGITAL INNOVATION",
-                description: "Website design, web development, responsive layouts and Python automation solutions."
+                description: "Website design, web development, responsive layouts and Python automation solutions.",
+                destination: "web-development"
             },
+
             bishop: {
                 symbol: "♝",
                 name: "CREATIVE DESIGN",
                 label: "BRANDING & IDENTITY",
-                description: "Logo design, digital flyers, business cards and professional visual identity."
+                description: "Logo design, digital flyers, business cards and professional visual identity.",
+                destination: "graphic-design"
             },
+
             queen: {
                 symbol: "♛",
                 name: "DIGITAL & BUSINESS SOLUTIONS",
                 label: "PRODUCTIVITY & GROWTH",
-                description: "CV services, document support, office assistance and digital business services."
+                description: "CV services, document support, office assistance and business IT solutions.",
+                destination: "digital-productivity"
             }
-        };
-
-        const targets = {
-            rook: "Computer & IT Support",
-            knight: "Web Design & Development",
-            bishop: "Graphic Design & Branding",
-            queen: "Digital Productivity"
         };
 
         strategyBoard.innerHTML = "";
 
         Object.entries(departments).forEach(([key, piece]) => {
+
             const button = document.createElement("button");
 
             button.type = "button";
@@ -402,19 +404,27 @@ document.addEventListener("DOMContentLoaded", () => {
             strategyBoard.appendChild(button);
         });
 
-        const exploreButton = document.createElement("button");
-
-        exploreButton.type = "button";
-        exploreButton.className =
-            "primary-button strategy-explore-button";
-        exploreButton.textContent = "Explore This Department →";
-        exploreButton.hidden = true;
-
-        strategyInfo.appendChild(exploreButton);
-
         let selectedDepartment = null;
 
-        strategyBoard.addEventListener("click", (event) => {
+        const heading = strategyInfo.querySelector("h3");
+        const paragraph = strategyInfo.querySelector("p");
+
+        let exploreButton = strategyInfo.querySelector(
+            ".strategy-explore-button"
+        );
+
+        if (!exploreButton) {
+            exploreButton = document.createElement("button");
+            exploreButton.type = "button";
+            exploreButton.className =
+                "primary-button strategy-explore-button";
+            exploreButton.textContent = "Explore This Department →";
+            exploreButton.hidden = true;
+            strategyInfo.appendChild(exploreButton);
+        }
+
+        strategyBoard.addEventListener("click", function(event) {
+
             const selectedPiece = event.target.closest(
                 ".strategy-piece[data-department]"
             );
@@ -425,8 +435,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const department = departments[selectedDepartment];
 
+            if (!department) return;
+
             strategyBoard.querySelectorAll(".strategy-piece")
-                .forEach((piece) => {
+                .forEach(function(piece) {
                     piece.classList.remove("selected");
                     piece.setAttribute("aria-pressed", "false");
                 });
@@ -434,37 +446,28 @@ document.addEventListener("DOMContentLoaded", () => {
             selectedPiece.classList.add("selected");
             selectedPiece.setAttribute("aria-pressed", "true");
 
-            const heading = strategyInfo.querySelector("h3");
-            const paragraph = strategyInfo.querySelector("p");
+            if (heading) {
+                heading.textContent = department.name;
+            }
 
-            if (heading) heading.textContent = department.name;
-            if (paragraph) paragraph.textContent = department.description;
+            if (paragraph) {
+                paragraph.textContent = department.description;
+            }
 
             exploreButton.hidden = false;
         });
 
-        exploreButton.addEventListener("click", () => {
+        exploreButton.addEventListener("click", function() {
+
             if (!selectedDepartment) return;
 
-            openWindow("services-window");
+            const department = departments[selectedDepartment];
 
-            const targetTitle = targets[selectedDepartment];
+            if (!department) return;
 
-            const serviceCards = document.querySelectorAll(
-                "#services-window article"
-            );
+            window.location.href =
+                "services.html#" + department.destination;
 
-            const targetCard = Array.from(serviceCards).find((card) => {
-                const title = card.querySelector("h3");
-                return title && title.textContent.trim() === targetTitle;
-            });
-
-            if (targetCard) {
-                targetCard.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-            }
         });
     }
 
