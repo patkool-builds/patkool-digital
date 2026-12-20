@@ -1,9 +1,12 @@
+/* PATKOOL DIGITAL — RESPONSIVE RESTORATION */
 
-/* PATKOOL DIGITAL
-   RESPONSIVE RESTORATION
-   Original workstation layout is controlled by style.css.
-*/
-
+/* Keep the original workstation layout on every screen. */
 .mobile-desktop {
+    display: none !important;
+}
+
+/* Remove the unfinished AI assistant from the customer interface. */
+#ai-assistant-button,
+#ai-assistant-panel {
     display: none !important;
 }
