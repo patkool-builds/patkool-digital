@@ -339,10 +339,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateTaskbar();
     updateClock();
-
- 
+       
     /* -----------------------------------------------------
-       THE STRATEGY ROOM — INTERACTIVE CHESSBOARD
+       THE STRATEGY ROOM — FOUR SIGNATURE PIECES
     ----------------------------------------------------- */
 
     const strategyBoard = document.getElementById("strategy-board");
@@ -354,30 +353,27 @@ document.addEventListener("DOMContentLoaded", () => {
             rook: {
                 symbol: "♜",
                 name: "IT SUPPORT",
-                description: "Technology should work for you, not against you. Explore computer troubleshooting, Windows installation, system optimisation, printer support and technical assistance."
+                label: "TECHNOLOGY & SYSTEMS",
+                description: "Computer troubleshooting, Windows installation, system optimisation, printer support and technical assistance."
             },
             knight: {
                 symbol: "♞",
                 name: "WEB & DEVELOPMENT",
-                description: "Ideas deserve a digital home. Explore website design, web development, responsive layouts and Python automation solutions."
+                label: "DIGITAL INNOVATION",
+                description: "Website design, web development, responsive layouts and Python automation solutions."
             },
             bishop: {
                 symbol: "♝",
                 name: "CREATIVE DESIGN",
-                description: "Make your brand impossible to ignore. Explore logo design, digital flyers, business cards and professional visual identity."
+                label: "BRANDING & IDENTITY",
+                description: "Logo design, digital flyers, business cards and professional visual identity."
             },
             queen: {
                 symbol: "♛",
                 name: "DIGITAL & BUSINESS SOLUTIONS",
-                description: "Smart solutions for ambitious people and businesses. Explore CV services, document support, office assistance and digital business services."
+                label: "PRODUCTIVITY & GROWTH",
+                description: "CV services, document support, office assistance and digital business services."
             }
-        };
-
-        const piecePositions = {
-            "7-0": "rook",
-            "7-2": "knight",
-            "7-5": "bishop",
-            "7-3": "queen"
         };
 
         const targets = {
@@ -389,60 +385,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
         strategyBoard.innerHTML = "";
 
-        for (let row = 0; row < 8; row++) {
-            for (let col = 0; col < 8; col++) {
+        Object.entries(departments).forEach(([key, piece]) => {
+            const button = document.createElement("button");
 
-                const square = document.createElement("button");
-                square.type = "button";
-                square.className = "strategy-square";
+            button.type = "button";
+            button.className = "strategy-square strategy-piece";
+            button.dataset.department = key;
+            button.setAttribute("aria-pressed", "false");
 
-                square.classList.add(
-                    (row + col) % 2 === 0 ? "light" : "dark"
-                );
+            button.innerHTML = `
+                <span class="strategy-symbol">${piece.symbol}</span>
+                <span class="strategy-piece-name">${piece.name}</span>
+                <span class="strategy-piece-label">${piece.label}</span>
+            `;
 
-                const position = `${row}-${col}`;
-                const departmentKey = piecePositions[position];
+            strategyBoard.appendChild(button);
+        });
 
-                if (departmentKey) {
-                    const piece = departments[departmentKey];
+        const exploreButton = document.createElement("button");
 
-                    square.classList.add("strategy-piece");
-                    square.dataset.department = departmentKey;
-                    square.textContent = piece.symbol;
-                    square.setAttribute("aria-label", `Explore ${piece.name}`);
-                    square.setAttribute("aria-pressed", "false");
-                    square.title = `Explore ${piece.name}`;
-                } else {
-                    square.setAttribute(
-                        "aria-label",
-                        `Chessboard square ${row + 1}, ${col + 1}`
-                    );
-                }
+        exploreButton.type = "button";
+        exploreButton.className =
+            "primary-button strategy-explore-button";
+        exploreButton.textContent = "Explore This Department →";
+        exploreButton.hidden = true;
 
-                strategyBoard.appendChild(square);
-            }
-        }
-
-        let exploreButton = strategyInfo.querySelector(
-            ".strategy-explore-button"
-        );
-
-        if (!exploreButton) {
-            exploreButton = document.createElement("button");
-            exploreButton.type = "button";
-            exploreButton.className =
-                "primary-button strategy-explore-button";
-            exploreButton.textContent = "Explore This Department →";
-            exploreButton.hidden = true;
-            strategyInfo.appendChild(exploreButton);
-        }
+        strategyInfo.appendChild(exploreButton);
 
         let selectedDepartment = null;
 
         strategyBoard.addEventListener("click", (event) => {
-
             const selectedPiece = event.target.closest(
-                ".strategy-square[data-department]"
+                ".strategy-piece[data-department]"
             );
 
             if (!selectedPiece) return;
@@ -463,19 +437,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const heading = strategyInfo.querySelector("h3");
             const paragraph = strategyInfo.querySelector("p");
 
-            if (heading) {
-                heading.textContent = department.name;
-            }
-
-            if (paragraph) {
-                paragraph.textContent = department.description;
-            }
+            if (heading) heading.textContent = department.name;
+            if (paragraph) paragraph.textContent = department.description;
 
             exploreButton.hidden = false;
         });
 
         exploreButton.addEventListener("click", () => {
-
             if (!selectedDepartment) return;
 
             openWindow("services-window");
@@ -488,9 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const targetCard = Array.from(serviceCards).find((card) => {
                 const title = card.querySelector("h3");
-
-                return title &&
-                    title.textContent.trim() === targetTitle;
+                return title && title.textContent.trim() === targetTitle;
             });
 
             if (targetCard) {
@@ -498,15 +464,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     behavior: "smooth",
                     block: "center"
                 });
-
-                targetCard.style.outline = "2px solid #28aaff";
-
-                window.setTimeout(() => {
-                    targetCard.style.outline = "";
-                }, 2000);
             }
         });
     }
+
 
     console.log("PATKOOL DIGITAL workstation initialized successfully.");
 
