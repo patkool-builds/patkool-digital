@@ -340,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTaskbar();
     updateClock();
 
+ 
     /* -----------------------------------------------------
        THE STRATEGY ROOM — INTERACTIVE CHESSBOARD
     ----------------------------------------------------- */
@@ -379,6 +380,13 @@ document.addEventListener("DOMContentLoaded", () => {
             "7-3": "queen"
         };
 
+        const targets = {
+            rook: "Computer & IT Support",
+            knight: "Web Design & Development",
+            bishop: "Graphic Design & Branding",
+            queen: "Digital Productivity"
+        };
+
         strategyBoard.innerHTML = "";
 
         for (let row = 0; row < 8; row++) {
@@ -393,18 +401,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 const position = `${row}-${col}`;
-                const department = piecePositions[position];
+                const departmentKey = piecePositions[position];
 
-                if (department) {
-                    const piece = departments[department];
+                if (departmentKey) {
+                    const piece = departments[departmentKey];
 
                     square.classList.add("strategy-piece");
-                    square.dataset.department = department;
+                    square.dataset.department = departmentKey;
                     square.textContent = piece.symbol;
-                    square.setAttribute(
-                        "aria-label",
-                        `Explore ${piece.name}`
-                    );
+                    square.setAttribute("aria-label", `Explore ${piece.name}`);
+                    square.setAttribute("aria-pressed", "false");
                     square.title = `Explore ${piece.name}`;
                 } else {
                     square.setAttribute(
@@ -417,6 +423,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        let exploreButton = strategyInfo.querySelector(
+            ".strategy-explore-button"
+        );
+
+        if (!exploreButton) {
+            exploreButton = document.createElement("button");
+            exploreButton.type = "button";
+            exploreButton.className =
+                "primary-button strategy-explore-button";
+            exploreButton.textContent = "Explore This Department →";
+            exploreButton.hidden = true;
+            strategyInfo.appendChild(exploreButton);
+        }
+
+        let selectedDepartment = null;
+
         strategyBoard.addEventListener("click", (event) => {
 
             const selectedPiece = event.target.closest(
@@ -425,8 +447,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!selectedPiece) return;
 
-            const department =
-                departments[selectedPiece.dataset.department];
+            selectedDepartment = selectedPiece.dataset.department;
+
+            const department = departments[selectedDepartment];
 
             strategyBoard.querySelectorAll(".strategy-piece")
                 .forEach((piece) => {
@@ -440,62 +463,51 @@ document.addEventListener("DOMContentLoaded", () => {
             const heading = strategyInfo.querySelector("h3");
             const paragraph = strategyInfo.querySelector("p");
 
-            if (heading) heading.textContent = department.name;
-            if (paragraph) paragraph.textContent = department.
-            let exploreButton = strategyInfo.querySelector(
-                ".strategy-explore-button"
-            );
-
-            if (!exploreButton) {
-                exploreButton = document.createElement("button");
-                exploreButton.type = "button";
-                exploreButton.className =
-                    "primary-button strategy-explore-button";
-                exploreButton.textContent =
-                    "Explore This Department →";
-
-                strategyInfo.appendChild(exploreButton);
+            if (heading) {
+                heading.textContent = department.name;
             }
 
-            const targets = {
-                rook: "Computer & IT Support",
-                knight: "Web Design & Development",
-                bishop: "Graphic Design & Branding",
-                queen: "Digital Productivity"
-            };
+            if (paragraph) {
+                paragraph.textContent = department.description;
+            }
 
-            exploreButton.onclick = () => {
-                openWindow("services-window");
+            exploreButton.hidden = false;
+        });
 
-                const targetTitle =
-                    targets[selectedPiece.dataset.department];
+        exploreButton.addEventListener("click", () => {
 
-                const serviceCards = document.querySelectorAll(
-                    "#services-window .window-service-grid article"
-                );
+            if (!selectedDepartment) return;
 
-                const targetCard = Array.from(serviceCards).find(
-                    card => card.querySelector("h3")?.textContent.trim()
-                        === targetTitle
-                );
+            openWindow("services-window");
 
-                if (targetCard) {
-                    targetCard.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
+            const targetTitle = targets[selectedDepartment];
 
-                    targetCard.style.outline = "2px solid #28aaff";
+            const serviceCards = document.querySelectorAll(
+                "#services-window article"
+            );
 
-                    window.setTimeout(() => {
-                        targetCard.style.outline = "";
-                    }, 2000);
-                }
-            };
+            const targetCard = Array.from(serviceCards).find((card) => {
+                const title = card.querySelector("h3");
 
-                
+                return title &&
+                    title.textContent.trim() === targetTitle;
+            });
+
+            if (targetCard) {
+                targetCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                targetCard.style.outline = "2px solid #28aaff";
+
+                window.setTimeout(() => {
+                    targetCard.style.outline = "";
+                }, 2000);
+            }
         });
     }
 
     console.log("PATKOOL DIGITAL workstation initialized successfully.");
+
 });
