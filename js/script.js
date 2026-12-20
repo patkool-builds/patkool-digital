@@ -442,6 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (heading) heading.textContent = department.name;
             if (paragraph) paragraph.textContent = department.description;
+                
         });
     }
 
