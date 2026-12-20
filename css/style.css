@@ -1990,3 +1990,122 @@ footer:not(.desktop-taskbar) {
         animation: none;
     }
 }
+
+/* =====================================================
+   STRATEGY ROOM — FOUR SIGNATURE PIECES
+===================================================== */
+
+.strategy-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.strategy-board .strategy-piece {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 230px;
+    aspect-ratio: auto;
+    padding: 22px 10px;
+    border: 1px solid rgba(65, 172, 255, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(
+        155deg,
+        #102d4b,
+        #061326 65%,
+        #020914
+    );
+    color: #f1f7ff;
+    font-family: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.strategy-symbol {
+    font-size: clamp(64px, 8vw, 100px);
+    line-height: 1;
+    color: #d7ecff;
+    text-shadow:
+        0 0 12px rgba(80, 190, 255, 0.65),
+        0 0 32px rgba(0, 120, 255, 0.4);
+    filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.65));
+}
+
+.strategy-piece-name {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.strategy-piece-label {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: #71caff;
+    text-align: center;
+}
+
+.strategy-board .strategy-piece:hover {
+    transform: translateY(-7px);
+    border-color: #39baff;
+    box-shadow:
+        0 12px 35px rgba(0, 135, 255, 0.22),
+        inset 0 0 25px rgba(0, 130, 255, 0.08);
+}
+
+.strategy-board .strategy-piece.selected {
+    background: linear-gradient(155deg, #124c77, #071a31);
+    border-color: #5bd0ff;
+    box-shadow:
+        0 0 0 2px rgba(50, 180, 255, 0.2),
+        0 0 30px rgba(0, 145, 255, 0.32);
+}
+
+.strategy-board .strategy-piece:focus-visible {
+    outline: 3px solid #65d4ff;
+    outline-offset: 3px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+    .strategy-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .strategy-board .strategy-piece {
+        min-height: 190px;
+    }
+
+    .strategy-symbol {
+        font-size: 76px;
+    }
+}
+
+@media (max-width: 380px) {
+    .strategy-board .strategy-piece {
+        min-height: 165px;
+        padding: 15px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .strategy-board .strategy-piece {
+        animation: none;
+        transition: none;
+    }
+}
+
