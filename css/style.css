@@ -1556,3 +1556,169 @@ footer:not(.desktop-taskbar) {
         transition-duration: .01ms !important;
     }
 }
+
+/* =====================================
+   PATKOOL DIGITAL — FOUNDER SIGNATURE
+===================================== */
+
+.founder-signature {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) 1.4fr;
+    gap: 45px;
+    align-items: center;
+    width: min(1100px, 92%);
+    margin: 65px auto;
+    padding: 42px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #071426, #0b1d35 65%, #06101f);
+    box-shadow: 0 0 35px rgba(0, 140, 255, 0.12);
+}
+
+.founder-signature::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    top: -120px;
+    border-radius: 50%;
+    background: rgba(0, 153, 255, 0.12);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.signature-image {
+    position: relative;
+}
+
+.signature-image img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 174, 255, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.signature-image-label {
+    display: block;
+    margin-top: 13px;
+    color: #55c9ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.signature-content {
+    position: relative;
+    z-index: 1;
+}
+
+.signature-content .eyebrow {
+    color: #55c9ff;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+}
+
+.signature-content h2 {
+    margin: 18px 0;
+    color: #ffffff;
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.signature-content h2 span {
+    color: #28baff;
+    text-shadow: 0 0 22px rgba(0, 174, 255, 0.25);
+}
+
+.signature-content p {
+    max-width: 570px;
+    color: #b8c7d9;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.signature-credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.signature-credentials span {
+    padding: 9px 12px;
+    border: 1px solid rgba(0, 174, 255, 0.3);
+    border-radius: 6px;
+    color: #d8edff;
+    background: rgba(0, 125, 220, 0.1);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.signature-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.signature-name strong {
+    color: #ffffff;
+    font-size: 24px;
+    letter-spacing: 4px;
+}
+
+.signature-name span {
+    color: #55c9ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .founder-signature {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 22px;
+        margin: 35px auto;
+    }
+
+    .signature-image img {
+        max-width: 100%;
+        max-height: 380px;
+    }
+
+    .signature-content h2 {
+        font-size: 29px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .founder-signature {
+        animation: founderReveal 0.8s ease both;
+    }
+
+    @keyframes founderReveal {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
