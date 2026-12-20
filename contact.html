@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#071426">
   <title>Contact Us | PATKOOL DIGITAL</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -117,20 +118,37 @@
           <span class="eyebrow">PROJECT ENQUIRY</span>
           <h2>Tell us what you're working on.</h2>
           <p>
-            A little information helps us understand what you need and prepare a suitable response.
+            Complete the form below. Your enquiry will be sent directly to our system.
           </p>
         </div>
 
         <div class="service-card">
           <form id="quote-form">
-            <label for="customer-name">Your name</label>
-            <input type="text" id="customer-name" name="name" placeholder="Enter your name" autocomplete="name">
 
-            <label for="customer-contact">Email address or WhatsApp number</label>
-            <input type="text" id="customer-contact" name="contact" placeholder="How can we reach you?">
+            <label for="customer-name">Your name *</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="name"
+              placeholder="Enter your name"
+              autocomplete="name"
+              maxlength="120"
+              required
+            >
 
-            <label for="requested-service">What service do you need?</label>
-            <select id="requested-service" name="service">
+            <label for="customer-contact">Email address or WhatsApp number *</label>
+            <input
+              type="text"
+              id="customer-contact"
+              name="contact"
+              placeholder="How can we reach you?"
+              autocomplete="email"
+              maxlength="150"
+              required
+            >
+
+            <label for="requested-service">What service do you need? *</label>
+            <select id="requested-service" name="service" required>
               <option value="">Choose a service</option>
               <option>Computer & IT Support</option>
               <option>Digital Productivity</option>
@@ -142,8 +160,15 @@
               <option>Something else</option>
             </select>
 
-            <label for="project-details">Tell us a little about your request</label>
-            <textarea id="project-details" name="details" rows="5" placeholder="Describe the problem, project or service you're interested in..."></textarea>
+            <label for="project-details">Tell us a little about your request *</label>
+            <textarea
+              id="project-details"
+              name="details"
+              rows="5"
+              placeholder="Describe the problem, project or service you're interested in..."
+              maxlength="5000"
+              required
+            ></textarea>
 
             <label for="preferred-contact">Preferred contact method</label>
             <select id="preferred-contact" name="preferred-contact">
@@ -153,13 +178,26 @@
               <option>Phone call</option>
             </select>
 
-            <p class="small-note">
-              Online form submissions are not active yet. Please use WhatsApp or email to send your enquiry directly.
+            <!-- Hidden spam trap -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;">
+              <label for="website-address">Leave this field empty</label>
+              <input
+                type="text"
+                id="website-address"
+                name="website-address"
+                tabindex="-1"
+                autocomplete="off"
+              >
+            </div>
+
+            <p id="form-message" class="small-note" role="status" aria-live="polite">
+              Fields marked with * are required.
             </p>
 
-            <button type="button" class="primary-button" disabled>
-              Online requests coming soon
+            <button type="submit" id="submit-enquiry" class="primary-button">
+              Submit Enquiry
             </button>
+
           </form>
         </div>
       </section>
@@ -245,6 +283,93 @@
     </div>
 
   </div>
+
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://nczgwpvgaypocgfsjgdk.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mFeKjvBXaYP7p0RM77ZPXA_1gQ9o3-a';
+
+      const form = document.getElementById('quote-form');
+      const messageBox = document.getElementById('form-message');
+      const submitButton = document.getElementById('submit-enquiry');
+
+      if (!form || !messageBox || !submitButton) return;
+
+      if (!window.supabase || !window.supabase.createClient) {
+        messageBox.textContent = 'Our enquiry service could not initialise. Please contact us through WhatsApp or email.';
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const name = document.getElementById('customer-name').value.trim();
+        const contact = document.getElementById('customer-contact').value.trim();
+        const service = document.getElementById('requested-service').value;
+        const details = document.getElementById('project-details').value.trim();
+        const preferredContact = document.getElementById('preferred-contact').value;
+        const honeypot = document.getElementById('website-address').value;
+
+        if (honeypot) return;
+
+        if (!name || !contact || !service || !details) {
+          messageBox.textContent = 'Please complete all required fields.';
+          return;
+        }
+
+        const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+
+        if (contact.includes('@') && !looksLikeEmail) {
+          messageBox.textContent = 'Please enter a valid email address or a WhatsApp number.';
+          return;
+        }
+
+        const email = looksLikeEmail ? contact : null;
+        const phone = looksLikeEmail ? null : contact;
+
+        const fullMessage = [
+          details,
+          preferredContact ? 'Preferred contact method: ' + preferredContact : ''
+        ].filter(Boolean).join('\n\n');
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting...';
+        messageBox.textContent = 'Sending your enquiry securely...';
+
+        try {
+          const { error } = await client
+            .from('enquiries')
+            .insert([{
+              client_name: name,
+              email: email,
+              phone: phone,
+              service: service,
+              message: fullMessage,
+              status: 'New'
+            }]);
+
+          if (error) throw error;
+
+          form.reset();
+          messageBox.textContent = 'Your enquiry has been submitted successfully! PATKOOL DIGITAL will be in touch.';
+          submitButton.textContent = 'Enquiry Submitted';
+
+        } catch (error) {
+          console.error('Enquiry submission error:', error);
+          messageBox.textContent = 'We could not submit your enquiry. Please try again or contact us through WhatsApp or email.';
+          submitButton.textContent = 'Try Again';
+          submitButton.disabled = false;
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
