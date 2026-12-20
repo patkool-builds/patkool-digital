@@ -3,480 +3,690 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#061326">
-    <meta name="description" content="PATKOOL DIGITAL — IT support, digital productivity, graphic design, web development and automation.">
-    <title>PATKOOL DIGITAL | Digital Workstation</title>
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="Discover PATKOOL DIGITAL, a LawLessGanG LLC brand providing IT support, digital productivity, creative design, web development and automation in South Africa.">
+    <title>About Us | PATKOOL DIGITAL</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/mobile-fix.css">
     <script src="js/script.js" defer></script>
+
+    <style>
+        .about-story,
+        .about-founder,
+        .about-credentials,
+        .about-values,
+        .about-promo {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+            padding: 65px 0;
+        }
+
+        .about-story-grid,
+        .about-founder-grid,
+        .about-credential-grid,
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            align-items: center;
+        }
+
+        .about-story-copy p,
+        .about-founder-copy p,
+        .about-section-intro {
+            line-height: 1.8;
+        }
+
+        .about-founder-photo {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 180, 255, .35);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+        }
+
+        .about-credential-card,
+        .about-value-card,
+        .about-promo-card {
+            padding: 25px;
+            border: 1px solid rgba(0, 180, 255, .22);
+            border-radius: 16px;
+            background: rgba(8, 25, 46, .78);
+        }
+
+        .about-credential-card h3,
+        .about-value-card h3 {
+            margin-top: 0;
+        }
+
+        .about-credential-card p,
+        .about-value-card p {
+            line-height: 1.7;
+        }
+
+        .about-credential-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #39c5ff;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .about-credential-meta {
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #aebed0;
+            font-size: .9rem;
+        }
+
+        .about-promo-card {
+            text-align: center;
+            border-color: rgba(0, 180, 255, .5);
+            background: linear-gradient(135deg, rgba(8, 35, 65, .96), rgba(4, 17, 34, .96));
+        }
+
+        .about-promo-card h2 {
+            margin: 10px 0;
+        }
+
+        .about-promo-prices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .about-promo-price {
+            min-width: 190px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(0, 150, 255, .12);
+            border: 1px solid rgba(0, 180, 255, .25);
+        }
+
+        .about-promo-price strong {
+            display: block;
+            color: #42c8ff;
+            font-size: 2rem;
+            margin-top: 7px;
+        }
+
+        .about-section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about-section-heading p {
+            max-width: 700px;
+            margin: 12px auto 0;
+            line-height: 1.7;
+        }
+
+        .about-founder-grid {
+            grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        }
+
+        .about-founder-copy h2 {
+            margin-top: 8px;
+        }
+
+        .about-founder-role {
+            color: #42c8ff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: .85rem;
+        }
+
+        .about-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .about-tag-list span {
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: rgba(0, 150, 255, .12);
+            border: 1px solid rgba(0, 180, 255, .2);
+            font-size: .85rem;
+        }
+
+        .about-closing {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .about-closing p {
+            max-width: 650px;
+            margin: 12px auto 25px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 700px) {
+            .about-story,
+            .about-founder,
+            .about-credentials,
+            .about-values,
+            .about-promo {
+                padding: 42px 0;
+            }
+
+            .about-story-grid,
+            .about-founder-grid,
+            .about-credential-grid,
+            .about-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-founder-photo {
+                max-width: 100%;
+            }
+
+            .about-promo-price {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <!-- STARTUP SCREEN -->
-    <div class="startup-screen" id="startup-screen">
+    <div id="startup-screen" class="startup-screen">
         <div class="startup-content">
             <div class="startup-logo">
                 <span class="logo-symbol">P</span>
                 <span class="logo-name">PATKOOL DIGITAL</span>
             </div>
-            <p>A LawLessGanG LLC brand</p>
+
+            <p>A LawLessGanG LLC company</p>
+
             <div class="startup-loader">
                 <span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span>
             </div>
-            <p id="startup-status">Starting PATKOOL DIGITAL...</p>
+
+            <p id="startup-status">Initialising PATKOOL DIGITAL...</p>
+
             <div class="startup-welcome">
                 <h2 id="welcome-heading">Welcome!</h2>
-                <p id="welcome-message">Your digital workspace is getting ready.</p>
+                <p id="welcome-message"></p>
             </div>
         </div>
+
         <p class="startup-footer">INNOVATE • SUPPORT • EMPOWER</p>
     </div>
 
-    <!-- MAIN WORKSTATION -->
-    <main id="website" class="computer-desktop">
+    <div id="website">
 
-        <!-- TOP SYSTEM BAR -->
-        <header class="desktop-topbar">
-            <a href="index.html" class="desktop-brand">
-                <span class="desktop-brand-symbol">P</span>
-                <span>
-                    <strong>PATKOOL</strong>
-                    <small>DIGITAL</small>
-                </span>
+        <!-- NAVIGATION -->
+        <header class="main-header">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">P</span>
+                <span class="brand-text">PATKOOL DIGITAL</span>
             </a>
-            <div class="desktop-system-label">
-                <span class="status-dot"></span>
-                PATKOOL DIGITAL WORKSTATION
-            </div>
 
-            <div class="desktop-top-actions">
-                <span class="system-status">SYSTEM ONLINE</span>
-                <button id="top-start-button" data-start-toggle aria-label="Open Start menu">⊞</button>
-            </div>
+            <nav id="main-navigation" class="main-navigation">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html" aria-current="page">About</a>
+                <a href="knowledge.html">Knowledge Hub</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="contact.html" class="header-cta">Get a Quote</a>
+
+            <button id="mobile-menu-button"
+                    class="mobile-menu-button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
         </header>
 
-        <!-- DESKTOP SHELL -->
-        <div class="desktop-shell">
-            <!-- PERMANENT SIDEBAR -->
-            <aside class="desktop-sidebar">
-                <div class="sidebar-heading">
-                    <span class="sidebar-logo">P</span>
-                    <span>
-                        <strong>PATKOOL DIGITAL</strong>
-                        <small>YOUR DIGITAL PARTNER</small>
-                    </span>
+        <main>
+
+            <!-- ABOUT HERO -->
+            <section class="hero-section">
+                <div class="hero-background">
+                    <div class="hero-grid"></div>
+                    <div class="glow"></div>
                 </div>
 
-                <p class="sidebar-section-label">WORKSPACE</p>
-                <button class="sidebar-link active" data-open-window="home-window">
-                    <span>⌂</span> Home
-                </button>
-                <button class="sidebar-link" data-open-window="services-window">
-                    <span>⚙</span> Services
-                </button>
-                <button class="sidebar-link" data-open-window="pricing-window">
-                    <span>▤</span> Pricing
-                </button>
-                <button class="sidebar-link" data-open-window="portfolio-window">
-                    <span>▣</span> Portfolio
-                </button>
-                <div class="sidebar-divider"></div>
-                <p class="sidebar-section-label">DISCOVER</p>
-                <button class="sidebar-link" data-open-window="about-window">
-                    <span>◉</span> About Us
-                </button>
-                <button class="sidebar-link" data-open-window="knowledge-window">
-                    <span>▧</span> Knowledge Hub
-                </button>
-                <button class="sidebar-link" data-open-window="contact-window">
-                    <span>✉</span> Contact Centre
-                </button>
-                <div class="sidebar-divider"></div>
+                <div class="hero-content">
+                    <div class="system-indicator">
+                        <span class="status-dot"></span>
+                        ABOUT PATKOOL DIGITAL
+                    </div>
 
-                <a class="sidebar-link" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
-                    <span>☏</span> WhatsApp
+                    <h1>Technology with purpose. <span>Solutions that move you forward.</span></h1>
+
+                    <p>
+                        We bring together technical support, creativity and
+                        digital solutions to help individuals and businesses
+                        make better use of technology.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#our-story" class="primary-button">
+                            Discover Our Story
+                        </a>
+
+                        <a href="services.html" class="secondary-button">
+                            Explore Our Services
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OUR STORY -->
+            <section class="about-story" id="our-story">
+                <div class="about-section-heading">
+                    <span class="eyebrow">OUR STORY</span>
+                    <h2>Built on curiosity. <span>Driven by solutions.</span></h2>
+                </div>
+
+                <div class="about-story-grid">
+                    <div class="about-story-copy">
+                        <h3>Making technology work for people.</h3>
+
+                        <p>
+                            PATKOOL DIGITAL was created around a simple idea:
+                            technology should make everyday life and business
+                            easier, not more complicated.
+                        </p>
+
+                        <p>
+                            What began with an interest in computers and
+                            technical problem-solving has grown into a digital
+                            services brand bringing together IT support,
+                            productivity, design, website development and
+                            automation.
+                        </p>
+
+                        <p>
+                            We believe in practical work, continuous learning
+                            and solutions that respond to real needs. Whether
+                            someone needs help with a computer, a professional
+                            CV or a website for their business, our goal is to
+                            help them take the next step.
+                        </p>
+                    </div>
+
+                    <div class="about-story-copy">
+                        <h3>More than technical support.</h3>
+
+                        <p>
+                            Our approach combines technical knowledge with
+                            creativity and an understanding of how people use
+                            digital tools in their daily lives.
+                        </p>
+
+                        <p>
+                            PATKOOL DIGITAL operates as a brand under
+                            <strong>LawLessGanG LLC</strong>, with a focus on
+                            accessible service, clear communication and
+                            dependable digital solutions.
+                        </p>
+
+                        <p>
+                            We are building a service business that grows
+                            through real projects, meaningful client
+                            relationships and a commitment to improving
+                            our skills.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOUNDER -->
+            <section class="about-founder">
+                <div class="about-founder-grid">
+                    <div>
+                        <img
+                            src="patkool-founder.JPG"
+                            alt="Founder of PATKOOL DIGITAL"
+                            class="about-founder-photo"
+                        >
+                    </div>
+
+                    <div class="about-founder-copy">
+                        <span class="about-founder-role">
+                            THE FOUNDER
+                        </span>
+
+                        <h2>Meet the person behind <span>PATKOOL DIGITAL.</span></h2>
+
+                        <p>
+                            PATKOOL DIGITAL is founded by an IT and digital
+                            services enthusiast with a background in
+                            technical support and systems support.
+                        </p>
+
+                        <p>
+                            With a foundation in computer troubleshooting,
+                            Windows environments, software installation,
+                            system support and practical technology,
+                            the founder brings a hands-on approach to
+                            solving everyday digital challenges.
+                        </p>
+
+                        <p>
+                            The vision is to keep developing those skills
+                            while expanding into creative services,
+                            web development and automation — building
+                            solutions that are useful, accessible and
+                            professionally delivered.
+                        </p>
+
+                        <div class="about-tag-list">
+                            <span>IT Support</span>
+                            <span>Systems Support</span>
+                            <span>Digital Productivity</span>
+                            <span>Web Development</span>
+                            <span>Python & Automation</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUALIFICATIONS -->
+            <section class="about-credentials">
+                <div class="about-section-heading">
+                    <span class="eyebrow">EDUCATION & QUALIFICATIONS</span>
+                    <h2>A foundation in <span>IT support.</span></h2>
+
+                    <p>
+                        Our technical foundation is supported by nationally
+                        registered South African qualifications awarded
+                        by MICT SETA and completed through iSolve Business.
+                    </p>
+                </div>
+
+                <div class="about-credential-grid">
+                    <article class="about-credential-card">
+                        <span class="about-credential-label">
+                            NQF LEVEL 5
+                        </span>
+
+                        <h3>
+                            National Certificate: Information Technology:
+                            Systems Support
+                        </h3>
+
+                        <p>
+                            A qualification focused on systems support and
+                            the knowledge required to assist with information
+                            technology systems and environments.
+                        </p>
+
+                        <div class="about-credential-meta">
+                            <p><strong>SAQA NLRD:</strong> 48573</p>
+                            <p><strong>Awarding body:</strong> MICT SETA</p>
+                            <p><strong>Issue date:</strong> 26 March 2024</p>
+                        </div>
+                    </article>
+
+                    <article class="about-credential-card">
+                        <span class="about-credential-label">
+                            NQF LEVEL 4
+                        </span>
+
+                        <h3>
+                            Further Education and Training Certificate:
+                            Information Technology: Technical Support
+                        </h3>
+
+                        <p>
+                            A technical support qualification providing
+                            a foundation in assisting users, supporting
+                            computer systems and resolving technical issues.
+                        </p>
+
+                        <div class="about-credential-meta">
+                            <p><strong>SAQA NLRD:</strong> 78964</p>
+                            <p><strong>Awarding body:</strong> MICT SETA</p>
+                            <p><strong>Training provider:</strong> iSolve Business</p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="small-note" style="text-align:center; margin-top:20px;">
+                    Both qualifications are registered on the South African
+                    National Qualifications Framework.
+                </p>
+            </section>
+
+            <!-- MISSION AND VALUES -->
+            <section class="about-values">
+                <div class="about-section-heading">
+                    <span class="eyebrow">WHAT GUIDES US</span>
+                    <h2>Our mission. <span>Our standards.</span></h2>
+
+                    <p>
+                        We want every interaction to be straightforward,
+                        useful and focused on delivering real value.
+                    </p>
+                </div>
+
+                <div class="about-values-grid">
+                    <article class="about-value-card">
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide practical, accessible and reliable
+                            digital services that help people and businesses
+                            solve problems, work smarter and grow.
+                        </p>
+                    </article>
+
+                    <article class="about-value-card">
+                        <h3>Our Vision</h3>
+                        <p>
+                            To grow into a trusted digital services brand
+                            recognised for technical capability, creativity,
+                            innovation and meaningful client relationships.
+                        </p>
+                    </article>
+
+                    <article class="about-value-card">
+                        <h3>Practical Thinking</h3>
+                        <p>
+                            We focus on understanding the problem before
+                            recommending a solution. Good work starts with
+                            knowing what is actually needed.
+                        </p>
+                    </article>
+
+                    <article class="about-value-card">
+                        <h3>Continuous Improvement</h3>
+                        <p>
+                            Technology keeps changing. We believe in
+                            learning, adapting and improving our skills
+                            so our services can keep moving forward.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SERVICE AREAS -->
+            <section class="intro-section">
+                <div class="section-heading">
+                    <span class="eyebrow">WHAT WE BRING TO THE TABLE</span>
+                    <h2>One digital partner. <span>Multiple capabilities.</span></h2>
+
+                    <p>
+                        Our services cover the technical, creative and
+                        productivity needs of individuals and growing
+                        businesses.
+                    </p>
+                </div>
+            </section>
+
+            <section class="services-preview">
+                <article class="service-card">
+                    <span class="service-number">01</span>
+                    <h3>Computer & IT Support</h3>
+                    <p>
+                        Windows installation, troubleshooting, software,
+                        drivers, printers and basic networking assistance.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">02</span>
+                    <h3>Digital Productivity</h3>
+                    <p>
+                        CVs, cover letters, Microsoft Office documents,
+                        spreadsheets and presentations.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">03</span>
+                    <h3>Graphic Design & Branding</h3>
+                    <p>
+                        Logos, business cards, flyers and visual identity
+                        for personal and business projects.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">04</span>
+                    <h3>Web Design & Development</h3>
+                    <p>
+                        Business websites, landing pages, responsive
+                        layouts and website maintenance.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">05</span>
+                    <h3>Python & Automation</h3>
+                    <p>
+                        Practical scripts and simple automation tools
+                        designed to reduce repetitive work.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span class="service-number">06</span>
+                    <h3>Business IT Assistance</h3>
+                    <p>
+                        Workstation setup, business email, shared devices
+                        and everyday technology assistance.
+                    </p>
+                </article>
+            </section>
+
+            <!-- JANUARY PROMOTION -->
+            <section class="about-promo">
+                <div class="about-promo-card">
+                    <span class="eyebrow">JANUARY 2027 INTRODUCTORY OFFER</span>
+
+                    <h2>Start the year with a <span>stronger CV.</span></h2>
+
+                    <p>
+                        We're welcoming our first customers with a special
+                        introductory offer. The promotion is available to
+                        the first 30 customers in January 2027.
+                    </p>
+
+                    <div class="about-promo-prices">
+                        <div class="about-promo-price">
+                            <span>CV Revamp</span>
+                            <strong>R50</strong>
+                        </div>
+
+                        <div class="about-promo-price">
+                            <span>CV + Cover Letter</span>
+                            <strong>R100</strong>
+                        </div>
+                    </div>
+
+                    <p>
+                        Limited to the first 30 customers during January 2027.
+                    </p>
+
+                    <a href="contact.html" class="primary-button">
+                        Claim the Offer →
+                    </a>
+                </div>
+            </section>
+
+            <!-- FINAL CTA -->
+            <section class="final-cta about-closing">
+                <span class="eyebrow">LET'S BUILD SOMETHING</span>
+
+                <h2>Your next digital move starts here.</h2>
+
+                <p>
+                    Whether you need technical assistance, a professional
+                    document, a new website or help with a digital project,
+                    we'd like to hear from you.
+                </p>
+
+                <a href="contact.html" class="primary-button">
+                    Start a Conversation
                 </a>
 
-                <div class="sidebar-bottom">
-                    <span class="status-dot"></span> ALL SYSTEMS OPERATIONAL
-                    <small>Powered by LawLessGanG LLC</small>
-                </div>
-            </aside>
-
-            <!-- DESKTOP WORKSPACE -->
-            <section class="desktop-workspace" aria-label="PATKOOL Digital desktop">
-
-                <div class="desktop-welcome-text">
-                    <span class="eyebrow">YOUR DIGITAL SPACE</span>
-                    <h1>Welcome to <span>PATKOOL DIGITAL.</span></h1>
-                    <p>Your technology. Your ideas. Your next move.</p>
-                </div>
-                <!-- DESKTOP SHORTCUTS -->
-                <div class="desktop-icons">
-                    <button class="desktop-icon" data-open-window="services-window">
-                        <span class="desktop-icon-image">⚙</span>
-                        <span>My Services</span>
-                    </button>
-                    <button class="desktop-icon" data-open-window="pricing-window">
-                        <span class="desktop-icon-image">▤</span>
-                        <span>Pricing</span>
-                    </button>
-                    <button class="desktop-icon" data-open-window="portfolio-window">
-                        <span class="desktop-icon-image">▣</span>
-                        <span>Portfolio</span>
-                    </button>
-                    <button class="desktop-icon" data-open-window="knowledge-window">
-                        <span class="desktop-icon-image">▧</span>
-                        <span>Knowledge Hub</span>
-                    </button>
-                    <button class="desktop-icon" data-open-window="contact-window">
-                        <span class="desktop-icon-image">✉</span>
-                        <span>Contact</span>
-                    </button>
-                </div>
-                <!-- FEATURE PANEL -->
-                <div class="desktop-feature">
-                    <div class="desktop-feature-content">
-                        <span class="eyebrow">INNOVATE • SUPPORT • EMPOWER</span>
-                        <h2>Your digital partner for a smarter tomorrow.</h2>
-                        <p>
-                            From computer support and digital productivity
-                            to creative design, websites and automation.
-                            Let's make technology work for you.
-                        </p>
-                        <div class="desktop-feature-actions">
-                            <button class="primary-button" data-open-window="services-window">
-                                Explore Services →
-                            </button>
-                            <a class="secondary-button" href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">
-                                Talk to Us
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HOME APPLICATION -->
-                <section class="desktop-window" id="home-window" hidden>
-                    <div class="window-titlebar">
-                        <span>⌂ Workstation Home</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">WELCOME TO YOUR WORKSPACE</span>
-                        <h2>Technology with purpose.</h2>
-                        <p>Explore our digital services, discover our work and get in touch with our team.</p>
-                        <div class="window-service-grid">
-                            <article>
-                                <h3>Explore Services</h3>
-                                <p>Technical support, digital productivity, design and development.</p>
-                            </article>
-                            <article>
-                                <h3>Start a Project</h3>
-                                <p>Tell us what you need and let's find a practical solution.</p>
-                            </article>
-                        </div>
-                        <button class="primary-button" data-open-window="services-window">Explore Workspace →</button>
-                    </div>
-                </section>
-
-                <!-- SERVICES APPLICATION -->
-                <section class="desktop-window" id="services-window" hidden>
-                    <div class="window-titlebar">
-                        <span>⚙ Services Centre</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">WHAT WE DO</span>
-                        <h2>Our Services</h2>
-                        <p>Practical technology and creative solutions for individuals and businesses.</p>
-                        <div class="window-service-grid">
-                            <article>
-                                <h3>Computer & IT Support</h3>
-                                <p>Windows installation, troubleshooting, software, drivers, printers and networking.</p>
-                            </article>
-                            <article>
-                                <h3>Digital Productivity</h3>
-                                <p>CVs, cover letters, Word documents, Excel spreadsheets and presentations.</p>
-                            </article>
-                            <article>
-                                <h3>Graphic Design & Branding</h3>
-                                <p>Logos, business cards, flyers and professional brand identity.</p>
-                            </article>
-                            <article>
-                                <h3>Web Design & Development</h3>
-                                <p>Business websites, landing pages, responsive design and maintenance.</p>
-                            </article>
-                            <article>
-                                <h3>Python & Automation</h3>
-                                <p>File organisation, data handling and useful productivity scripts.</p>
-                            </article>
-                            <article>
-                                <h3>Business IT Assistance</h3>
-                                <p>Workstation setup, digital tools, business email and technical assistance.</p>
-                            </article>
-                        </div>
-                        <a href="services.html" class="primary-button">Open Full Services Page →</a>
-                    </div>
-                </section>
-
-                <!-- PRICING APPLICATION -->
-                <section class="desktop-window" id="pricing-window" hidden>
-                    <div class="window-titlebar">
-                        <span>▤ Pricing Centre</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">TRANSPARENT & FLEXIBLE</span>
-                        <h2>Service Pricing</h2>
-                        <p>Every project is different. We provide clear quotations based on your requirements, complexity and turnaround time.</p>
-                        <div class="window-price-grid">
-                            <article>
-                                <h3>IT Inspection</h3>
-                                <strong>FREE</strong>
-                                <p>Initial assessment before quotation.</p>
-                            </article>
-                            <article>
-                                <h3>Remote Support</h3>
-                                <strong>Quote-based</strong>
-                                <p>Based on the time and work required.</p>
-                            </article>
-                            <article>
-                                <h3>Digital Services</h3>
-                                <strong>Custom quote</strong>
-                                <p>CVs, documents, design and automation.</p>
-                            </article>
-                            <article>
-                                <h3>Web Projects</h3>
-                                <strong>Custom quote</strong>
-                                <p>Based on pages, features and project scope.</p>
-                            </article>
-                        </div>
-                        <p class="app-notice">No hidden charges. We discuss the requirements and provide a quotation before work begins.</p>
-                        <a href="pricing.html" class="primary-button">View Pricing Details →</a>
-                    </div>
-                </section>
-
-                <!-- PORTFOLIO APPLICATION -->
-                <section class="desktop-window" id="portfolio-window" hidden>
-                    <div class="window-titlebar">
-                        <span>▣ Project Portfolio</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">OUR WORKSPACE</span>
-                        <h2>Projects & Demonstrations</h2>
-                        <p>A growing collection of practical digital projects and demonstrations.</p>
-                        <div class="window-service-grid">
-                            <article>
-                                <h3>Business Websites</h3>
-                                <p>Responsive websites and digital experiences.</p>
-                            </article>
-                            <article>
-                                <h3>Python Automation</h3>
-                                <p>Scripts and tools that simplify everyday tasks.</p>
-                            </article>
-                            <article>
-                                <h3>Brand Identity</h3>
-                                <p>Visual identity and graphic design projects.</p>
-                            </article>
-                            <article>
-                                <h3>IT Support</h3>
-                                <p>Technical support and troubleshooting demonstrations.</p>
-                            </article>
-                        </div>
-                        <p class="small-note">Portfolio examples will be added as projects are completed and documented.</p>
-                        <a href="portfolio.html" class="primary-button">Open Portfolio →</a>
-                    </div>
-                </section>
-
-                <!-- ABOUT APPLICATION -->
-                <section class="desktop-window" id="about-window" hidden>
-                    <div class="window-titlebar">
-                        <span>◉ About PATKOOL DIGITAL</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">OUR IDENTITY</span>
-                        <h2>Built around practical solutions.</h2>
-                        <div class="founder-profile-panel">
-                            <div class="founder-image-frame">
-                                <img src="patkool-founder.JPG" alt="Founder of PATKOOL DIGITAL" class="founder-photo">
-                                <div class="founder-image-caption">PATKOOL DIGITAL</div>
-                            </div>
-                            <div class="founder-information">
-                                <span class="founder-role">FOUNDER & DIGITAL SERVICES</span>
-                                <h3>Meet the Founder</h3>
-                                <p>PATKOOL DIGITAL brings together technical support, creativity and practical digital solutions under one brand.</p>
-                                <div class="founder-tags">
-                                    <span>IT Support</span>
-                                    <span>Technology</span>
-                                    <span>Creative Solutions</span>
-                                </div>
-                            </div>
-                        </div>
-                        <p>Operating under LawLessGanG LLC, our goal is to make technology more accessible and useful for people and businesses.</p>
-                        <a href="about.html" class="primary-button">Discover Our Story →</a>
-                    </div>
-                </section>
-
-                <!-- KNOWLEDGE HUB APPLICATION -->
-                <section class="desktop-window" id="knowledge-window" hidden>
-                    <div class="window-titlebar">
-                        <span>▧ Knowledge Hub</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">LEARN SOMETHING NEW</span>
-                        <h2>Knowledge Hub</h2>
-                        <p>Explore practical technology tips, computer care, digital productivity and helpful guides.</p>
-                        <div class="window-service-grid">
-                            <article>
-                                <h3>Computer Care</h3>
-                                <p>Learn how to maintain and protect your computer.</p>
-                            </article>
-                            <article>
-                                <h3>Digital Skills</h3>
-                                <p>Discover tools and techniques to work smarter.</p>
-                            </article>
-                        </div>
-                        <a href="knowledge.html" class="primary-button">Explore Knowledge Hub →</a>
-                    </div>
-                </section>
-
-                <!-- CONTACT APPLICATION -->
-                <section class="desktop-window" id="contact-window" hidden>
-                    <div class="window-titlebar">
-                        <span>✉ Contact Centre</span>
-                        <div class="window-controls">
-                            <button data-minimize-window aria-label="Minimise">−</button>
-                            <button data-maximize-window aria-label="Maximise">□</button>
-                            <button data-close-window aria-label="Close">×</button>
-                        </div>
-                    </div>
-                    <div class="window-content">
-                        <span class="eyebrow">LET'S CONNECT</span>
-                        <h2>How can we help?</h2>
-                        <p>Tell us about your project, technical issue or business requirements.</p>
-                        <div class="contact-detail">
-                            <strong>Email</strong>
-                            <a href="mailto:patkooldigital@gmail.com">patkooldigital@gmail.com</a>
-                        </div>
-                        <div class="contact-detail">
-                            <strong>WhatsApp</strong>
-                            <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">+27 79 191 3425</a>
-                        </div>
-                        <p class="app-notice">Remote support and selected service arrangements are available across Gauteng. Contact us to discuss your requirements.</p>
-                        <a href="contact.html" class="primary-button">Open Contact Page →</a>
-                    </div>
-                </section>
-
-                <!-- START MENU -->
-                <section class="start-menu" id="start-menu" hidden>
-                    <div class="start-menu-header">
-                        <div class="start-menu-logo">P</div>
-                        <div>
-                            <strong>PATKOOL DIGITAL</strong>
-                            <small>Your digital workspace</small>
-                        </div>
-                    </div>
-                    <p class="start-menu-label">PINNED APPLICATIONS</p>
-                    <div class="start-menu-apps">
-                        <button data-open-window="home-window">⌂ Home</button>
-                        <button data-open-window="services-window">⚙ Services</button>
-                        <button data-open-window="pricing-window">▤ Pricing</button>
-                        <button data-open-window="portfolio-window">▣ Portfolio</button>
-                        <button data-open-window="about-window">◉ About</button>
-                        <button data-open-window="knowledge-window">▧ Knowledge Hub</button>
-                        <button data-open-window="contact-window">✉ Contact</button>
-                    </div>
-                    <div class="start-menu-footer">
-                        <span>LawLessGanG LLC</span>
-                        <span>Version 1.0</span>
-                    </div>
-                </section>
-
+                <a href="https://wa.me/27791913425"
+                   class="secondary-button"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp PATKOOL DIGITAL
+                </a>
             </section>
-        </div>
 
-        <!-- TASKBAR -->
-        <footer class="desktop-taskbar">
-            <button id="start-menu-button" class="taskbar-start" data-start-toggle aria-label="Start menu">
-                <span>⊞</span>
-            </button>
-            <div class="taskbar-brand">PATKOOL DIGITAL</div>
-            <div class="taskbar-open-apps" id="taskbar-open-apps"></div>
-
-            <div class="taskbar-system">
-                <span class="taskbar-online">
-                    <span class="status-dot"></span>
-                    Online
-                </span>
-                <span id="desktop-clock">00:00</span>
-                <span id="desktop-date"></span>
-            </div>
-        </footer>
-
-        <!-- MOBILE SHORTCUTS -->
-        <section class="mobile-desktop">
-            <div class="mobile-desktop-heading">
-                <span class="eyebrow">PATKOOL DIGITAL</span>
-                <h1>Your digital partner.</h1>
-                <p>Explore our services and solutions.</p>
-            </div>
-            <div class="mobile-app-grid">
-                <button data-open-window="services-window">⚙<span>Services</span></button>
-                <button data-open-window="pricing-window">▤<span>Pricing</span></button>
-                <button data-open-window="portfolio-window">▣<span>Portfolio</span></button>
-                <button data-open-window="about-window">◉<span>About</span></button>
-                <button data-open-window="knowledge-window">▧<span>Knowledge</span></button>
-                <button data-open-window="contact-window">✉<span>Contact</span></button>
-            </div>
-            <a href="https://wa.me/27791913425" class="primary-button" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </section>
+        </main>
 
         <!-- FOOTER -->
-        <div class="desktop-footer">
-            <span>PATKOOL DIGITAL</span>
-            <span>Powered by LawLessGanG LLC</span>
-            <span>© <span data-current-year>2026</span></span>
-        </div>
+        <footer class="main-footer">
+            <div>
+                <h3>PATKOOL DIGITAL</h3>
+                <p>A LawLessGanG LLC brand.</p>
+                <p>Technology. Creativity. Practical solutions.</p>
+            </div>
 
-        <!-- PATKOOL AI -->
-        <button id="ai-assistant-button" aria-label="Open PATKOOL AI">
-            ✦ PATKOOL AI
-        </button>
-        <div id="ai-assistant-panel" hidden>
-            <button id="ai-close-button" aria-label="Close assistant">×</button>
-            <h3>PATKOOL AI</h3>
-            <p>Your digital assistant is being developed. Contact our team for assistance in the meantime.</p>
-            <a href="https://wa.me/27791913425" target="_blank" rel="noopener noreferrer">Talk to our team</a>
-        </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
 
-    </main>
+            <div>
+                <p>Johannesburg, South Africa</p>
+                <p>
+                    <a href="mailto:patkooldigital@gmail.com">
+                        patkooldigital@gmail.com
+                    </a>
+                </p>
+                <p>
+                    <a href="https://wa.me/27791913425"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp: +27 79 191 3425
+                    </a>
+                </p>
+            </div>
+
+            <p class="copyright">
+                © <span data-current-year>2026</span> PATKOOL DIGITAL.
+                All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
 </body>
 </html>
